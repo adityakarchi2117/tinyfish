@@ -40,7 +40,7 @@ export function emitStep(runId: string, step: WorkflowStep) {
   getRunEmitter(runId).emit('event', { type: 'step', data: step } as RunEvent);
 }
 
-export function emitStatus(runId: string, status: RunStatus) {
+export function emitStatus(runId: string, status: RunStatus | string) {
   getRunEmitter(runId).emit('event', { type: 'status', data: { status } } as RunEvent);
 }
 

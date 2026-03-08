@@ -3,7 +3,7 @@ import { AgentAdapter, AgentContext } from './adapter';
 import { ApplicationResult } from '../types';
 import { config } from '../config';
 
-type ProviderKey = 'linkedin' | 'indeed' | 'generic';
+type ProviderKey = 'linkedin' | 'indeed' | 'greenhouse' | 'lever' | 'generic';
 
 function now() {
   return new Date().toISOString();
@@ -28,7 +28,8 @@ export class TinyFishAgentAdapter implements AgentAdapter {
   }
 
   async execute(ctx: AgentContext): Promise<void> {
-    const { runId, role, location, maxApplications, provider, candidateProfile, exploreMode, onLog, onResult, onStep, onBrowserState, onStatusChange } = ctx;
+    const { runId, role, location, maxApplications, provider, candidateProfile, flowMode, onLog, onResult, onStep, onBrowserState, onStatusChange } = ctx;
+    const exploreMode = flowMode === 'explore';
 
     onStep('TinyFish Agent Starting', 'active', `Connecting to TinyFish cloud agent (${exploreMode ? 'Explore' : 'Apply'} mode)`);
     onBrowserState('tinyfish_connecting');
@@ -53,7 +54,11 @@ export class TinyFishAgentAdapter implements AgentAdapter {
   // ── SSE Execution ──
   private async executeSSE(ctx: AgentContext, goal: string): Promise<void> {
     const { onLog, onResult, runId, role, location, provider, onStep, onBrowserState } = ctx;
-    const siteUrl = provider === 'linkedin' ? 'https://www.linkedin.com/jobs' : provider === 'generic' ? 'https://www.google.com' : 'https://in.indeed.com';
+    const siteUrl = provider === 'linkedin' ? 'https://www.linkedin.com/jobs'
+      : provider === 'greenhouse' ? 'https://boards.greenhouse.io'
+      : provider === 'lever' ? 'https://jobs.lever.co'
+      : provider === 'generic' ? 'https://www.google.com'
+      : 'https://in.indeed.com';
 
     const url = `${config.tinyfish.baseUrl}/automation/run-sse`;
 
@@ -174,7 +179,11 @@ export class TinyFishAgentAdapter implements AgentAdapter {
   // ── Async Execution (fallback) ──
   private async executeAsync(ctx: AgentContext, goal: string): Promise<void> {
     const { onLog, onResult, runId, role, location, provider } = ctx;
-    const siteUrl = provider === 'linkedin' ? 'https://www.linkedin.com/jobs' : provider === 'generic' ? 'https://www.google.com' : 'https://in.indeed.com';
+    const siteUrl = provider === 'linkedin' ? 'https://www.linkedin.com/jobs'
+      : provider === 'greenhouse' ? 'https://boards.greenhouse.io'
+      : provider === 'lever' ? 'https://jobs.lever.co'
+      : provider === 'generic' ? 'https://www.google.com'
+      : 'https://in.indeed.com';
 
     const url = `${config.tinyfish.baseUrl}/automation/run-async`;
 
@@ -251,7 +260,7 @@ export class TinyFishAgentAdapter implements AgentAdapter {
 
   // ── Build Task Instruction ──
   private buildTask(role: string, location: string, maxApps: number, profile: any, provider?: string, exploreMode?: boolean): string {
-    const siteName = provider === 'linkedin' ? 'LinkedIn' : provider === 'generic' ? 'Google Jobs' : 'Indeed';
+    const siteName = provider === 'linkedin' ? 'LinkedIn' : provider === 'greenhouse' ? 'Greenhouse' : provider === 'lever' ? 'Lever' : provider === 'generic' ? 'Google Jobs' : 'Indeed';
 
     const profileSection = profile
       ? `If an application form appears, fill in:
@@ -308,7 +317,7 @@ IMPORTANT:
 
   // ── Parse Results from Agent Output ──
   private parseResults(output: string, runId: string, role: string, location: string, provider?: string): ApplicationResult[] {
-    const siteLabel = provider === 'linkedin' ? 'LinkedIn' : provider === 'generic' ? 'Google Jobs' : 'Indeed';
+    const siteLabel = provider === 'linkedin' ? 'LinkedIn' : provider === 'greenhouse' ? 'Greenhouse' : provider === 'lever' ? 'Lever' : provider === 'generic' ? 'Google Jobs' : 'Indeed';
     // Try to find JSON array in output
     try {
       const jsonMatch = output.match(/\[[\s\S]*?\]/);

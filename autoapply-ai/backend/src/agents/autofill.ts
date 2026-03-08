@@ -1,4 +1,5 @@
 import { Page, Locator } from 'playwright';
+import * as fs from 'fs';
 import { CandidateProfile } from '../types';
 
 function now() { return new Date().toISOString(); }
@@ -78,6 +79,12 @@ export async function fillFormFields(
   if (profile.summary) profileValues['summary'] = profile.summary;
   if (profile.yearsExperience !== undefined) profileValues['experience'] = profile.yearsExperience.toString();
   if (profile.noticePeriod) profileValues['notice'] = profile.noticePeriod;
+  if (profile.coverLetterText) profileValues['summary'] = profile.coverLetterText; // coverLetter overrides summary
+
+  // ── Upload resume if available ──
+  if (profile.resumePath && fs.existsSync(profile.resumePath)) {
+    await uploadResumeFile(page, profile.resumePath, log);
+  }
 
   // ── Fill text inputs & textareas ──
   const inputs = page.locator('input:visible, textarea:visible').filter({
@@ -185,6 +192,12 @@ export async function fillLinkedInEasyApplyStep(
   if (profile.yearsExperience !== undefined) profileValues['experience'] = profile.yearsExperience.toString();
   if (profile.noticePeriod) profileValues['notice'] = profile.noticePeriod;
   if (profile.workAuthorization) profileValues['authorization'] = profile.workAuthorization;
+  if (profile.coverLetterText) profileValues['summary'] = profile.coverLetterText;
+
+  // ── Upload resume into modal if available ──
+  if (profile.resumePath && fs.existsSync(profile.resumePath)) {
+    await uploadResumeInModal(page, profile.resumePath, log);
+  }
 
   // ── LinkedIn modal-specific selectors ──
   const modal = page.locator('.jobs-easy-apply-modal, .artdeco-modal, [data-test-modal]').first();
@@ -638,5 +651,47 @@ async function fillLinkedInRadioGroups(
         break;
       }
     } catch {}
+  }
+}
+
+// ── Helper: Upload resume file (generic forms) ──
+async function uploadResumeFile(page: Page, resumePath: string, log: (msg: string) => void) {
+  try {
+    const fileInputs = page.locator('input[type="file"]:not([disabled])');
+    const count = await fileInputs.count().catch(() => 0);
+    for (let i = 0; i < count; i++) {
+      const input = fileInputs.nth(i);
+      const accept = (await input.getAttribute('accept').catch(() => '') || '').toLowerCase();
+      const name = (await input.getAttribute('name').catch(() => '') || '').toLowerCase();
+      const ariaLabel = (await input.getAttribute('aria-label').catch(() => '') || '').toLowerCase();
+      const combined = `${accept} ${name} ${ariaLabel}`;
+      const isResume = combined.includes('resume') || combined.includes('cv') || combined.includes('.pdf') ||
+        combined.includes('.doc') || combined.includes('application') || count === 1;
+      if (isResume) {
+        await input.setInputFiles(resumePath);
+        log(`Uploaded resume: ${resumePath}`);
+        return;
+      }
+    }
+  } catch (e) {
+    log(`Resume upload failed: ${e instanceof Error ? e.message : 'error'}`);
+  }
+}
+
+// ── Helper: Upload resume in LinkedIn modal ──
+async function uploadResumeInModal(page: Page, resumePath: string, log: (msg: string) => void) {
+  try {
+    const modal = page.locator('.jobs-easy-apply-modal, .artdeco-modal, [data-test-modal]').first();
+    const fileInputs = modal.locator('input[type="file"]');
+    const count = await fileInputs.count().catch(() => 0);
+    for (let i = 0; i < count; i++) {
+      const input = fileInputs.nth(i);
+      await input.setInputFiles(resumePath);
+      log(`Uploaded resume to LinkedIn modal: ${resumePath}`);
+      await page.waitForTimeout(1000);
+      return;
+    }
+  } catch (e) {
+    log(`Resume upload to modal failed: ${e instanceof Error ? e.message : 'error'}`);
   }
 }

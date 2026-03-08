@@ -13,9 +13,12 @@ AutoApply AI is an autonomous job application agent. You enter a job role, locat
 5. Detects login gates — pauses and lets you sign in
 6. Clicks Easy Apply / Apply buttons
 7. Autofills 10+ form fields (name, email, phone, location, LinkedIn, portfolio, summary, experience, work authorization, notice period)
-8. Handles multi-step LinkedIn Easy Apply dialogs
-9. Streams every step live to the dashboard via SSE
-10. Produces per-run summary metrics
+8. Uploads resume and cover letter when available
+9. Handles multi-step LinkedIn Easy Apply dialogs
+10. Supports **Explore** mode (browse only, no submitting) and **Apply** mode (full submit)
+11. Streams every step live to the dashboard via SSE
+12. Produces per-run summary metrics
+13. Allows in-flight **cancellation** from the dashboard
 
 ## Architecture
 
@@ -28,7 +31,7 @@ Frontend (Next.js :3000)  ←SSE→  Backend (Express :5000)  ←→  Agent Adap
 - **Frontend**: Next.js 16 + React 19 + Tailwind CSS 4 — polished dark dashboard with workflow timeline, live logs, metrics cards, login checkpoint banner, results table
 - **Backend**: Express + TypeScript — REST API, SSE streaming, run orchestration, workflow step tracking
 - **Agents**: Dual-adapter system — TinyFish Web Agent API or Playwright local automation
-- **Storage**: JSON file persistence (`data/runs.json`)
+- **Storage**: JSON file persistence (`data/runs.json`, `data/profile.json`) with atomic writes
 
 ## Providers
 
@@ -37,6 +40,8 @@ Frontend (Next.js :3000)  ←SSE→  Backend (Express :5000)  ←→  Agent Adap
 | `auto` | Resolves to LinkedIn if API key is set, else Indeed |
 | `linkedin` | LinkedIn Jobs — supports Easy Apply with multi-step handling and login checkpoint |
 | `indeed` | Indeed Jobs — search → open → apply |
+| `greenhouse` | Greenhouse ATS boards — Google `site:boards.greenhouse.io` search → form fill |
+| `lever` | Lever job boards — routed through generic Google search flow |
 | `generic` | Google Jobs fallback — search → open → attempt apply |
 
 ## Agent Modes
@@ -62,11 +67,12 @@ npm install
 
 ### 2. Configure
 
-Edit `backend/.env`:
+Edit `backend/.env` (see `.env.example` for all options):
 ```
 TINYFISH_API_KEY=your_key_here   # Optional — only needed for TinyFish mode
 HEADLESS=false                    # false = visible browser for demo
-DEFAULT_PROVIDER=linkedin         # auto | linkedin | indeed | generic
+DEFAULT_PROVIDER=linkedin         # auto | linkedin | indeed | greenhouse | lever | generic
+DEFAULT_FLOW_MODE=apply           # apply = submit forms, explore = browse only
 ```
 
 ### 3. Run
@@ -92,7 +98,7 @@ Open **http://localhost:3000**
 
 1. Open http://localhost:3000
 2. Enter **"Machine Learning Engineer"** as role, **"Bangalore"** as location
-3. Set Max Applications to **3**, Provider to **LinkedIn**
+3. Set Max Applications to **3**, Provider to **LinkedIn**, Mode to **Apply**
 4. Click **Run AutoApply**
 5. A browser window opens → LinkedIn login page appears
 6. Login checkpoint banner appears in dashboard → **sign in to LinkedIn in the browser**
@@ -113,6 +119,9 @@ Open **http://localhost:3000**
 | `GET` | `/api/run/:id` | Get run status, logs, steps & results |
 | `GET` | `/api/run/:id/events` | **SSE** — stream live events for a run |
 | `GET` | `/api/runs` | List all previous runs (summaries) |
+| `POST` | `/api/run/:id/cancel` | Cancel a running agent run |
+| `GET` | `/api/profile` | Get saved candidate profile |
+| `POST` | `/api/profile` | Save / update candidate profile |
 
 ## SSE Event Types
 

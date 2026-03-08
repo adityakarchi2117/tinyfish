@@ -1,8 +1,10 @@
 import { chromium, Browser, BrowserContext, Page } from 'playwright';
 import { v4 as uuid } from 'uuid';
+import * as path from 'path';
 import { AgentAdapter, AgentContext } from './adapter';
-import { ApplicationResult, ApplicationStatus, CandidateProfile } from '../types';
+import { ApplicationResult, ApplicationStatus, CandidateProfile, FlowMode } from '../types';
 import { fillFormFields, fillLinkedInEasyApplyStep, FillResult } from './autofill';
+import { config } from '../config';
 
 function now() { return new Date().toISOString(); }
 
@@ -15,6 +17,8 @@ function buildSearchUrl(provider: string, role: string, location: string): strin
       return `https://www.linkedin.com/jobs/search/?keywords=${r}&location=${l}&f_AL=true`;
     case 'indeed':
       return `https://www.indeed.com/jobs?q=${r}&l=${l}`;
+    case 'greenhouse':
+      return `https://boards.greenhouse.io/search?q=${r}`;
     default:
       return `https://www.google.com/search?q=${r}+jobs+${l}`;
   }
@@ -72,6 +76,8 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
     switch (provider) {
       case 'linkedin': return this.executeLinkedIn(ctx);
       case 'indeed': return this.executeIndeed(ctx);
+      case 'greenhouse': return this.executeGreenhouse(ctx);
+      case 'lever': return this.executeGeneric(ctx); // Lever uses generic flow
       default: return this.executeGeneric(ctx);
     }
   }
@@ -81,10 +87,12 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
   // ═══════════════════════════════════════════════════
   private async executeLinkedIn(ctx: AgentContext): Promise<void> {
     const {
-      runId, role, location, maxApplications, headless, exploreMode,
+      runId, role, location, maxApplications, headless, flowMode,
       candidateProfile, onLog, onResult, onStep, onBrowserState,
-      onJobProgress, onStatusChange,
+      onJobProgress, onStatusChange, isCancelled,
     } = ctx;
+    const exploreMode = flowMode === 'explore';
+    const rateDelay = ctx.rateDelay || 0;
 
     const log = (msg: string, level: 'info' | 'warn' | 'error' = 'info') =>
       onLog({ timestamp: now(), level, message: msg });
@@ -177,6 +185,12 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
 
       // ── Step 5: Process each job ──
       for (let i = 0; i < Math.min(jobs.length, maxApplications); i++) {
+        if (isCancelled()) {
+          log('Run cancelled by user');
+          onStep('Cancelled', 'skipped', 'User cancelled the run');
+          break;
+        }
+
         const job = jobs[i];
         onJobProgress(i + 1, Math.min(jobs.length, maxApplications), job.title, job.company);
 
@@ -204,8 +218,9 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
           onStep(stepLabel, 'failed', errMsg);
         }
 
-        // Brief pause between jobs
-        await page.waitForTimeout(1500 + Math.random() * 1500);
+        // Brief pause between jobs + rateDelay
+        const delay = Math.max(1500, rateDelay * 1000) + Math.random() * 1500;
+        await page.waitForTimeout(delay);
       }
 
       log('LinkedIn job processing complete');
@@ -893,10 +908,11 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
   // ═══════════════════════════════════════════════════
   private async executeIndeed(ctx: AgentContext): Promise<void> {
     const {
-      runId, role, location, maxApplications, headless, exploreMode,
+      runId, role, location, maxApplications, headless, flowMode,
       candidateProfile, onLog, onResult, onStep, onBrowserState,
-      onJobProgress,
+      onJobProgress, isCancelled,
     } = ctx;
+    const exploreMode = flowMode === 'explore';
 
     const log = (msg: string, level: 'info' | 'warn' | 'error' = 'info') =>
       onLog({ timestamp: now(), level, message: msg });
@@ -1208,10 +1224,11 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
   // ═══════════════════════════════════════════════════
   private async executeGeneric(ctx: AgentContext): Promise<void> {
     const {
-      runId, role, location, maxApplications, headless, exploreMode,
+      runId, role, location, maxApplications, headless, flowMode,
       onLog, onResult, onStep, onBrowserState, onJobProgress,
-      candidateProfile,
+      candidateProfile, isCancelled,
     } = ctx;
+    const exploreMode = flowMode === 'explore';
 
     const log = (msg: string, level: 'info' | 'warn' | 'error' = 'info') =>
       onLog({ timestamp: now(), level, message: msg });
@@ -1411,6 +1428,176 @@ export class PlaywrightAgentAdapter implements AgentAdapter {
       }
 
       log('Generic search complete');
+    } finally {
+      if (!ctx.headless) {
+        await new Promise(r => setTimeout(r, 3000));
+      }
+      if (context) await context.close().catch(() => {});
+      if (browser) await browser.close().catch(() => {});
+      onBrowserState('closed');
+    }
+  }
+
+  // ═══════════════════════════════════════════════════
+  // ██ GREENHOUSE PROVIDER
+  // ═══════════════════════════════════════════════════
+  private async executeGreenhouse(ctx: AgentContext): Promise<void> {
+    const {
+      runId, role, location, maxApplications, headless, flowMode,
+      candidateProfile, onLog, onResult, onStep, onBrowserState,
+      onJobProgress, isCancelled,
+    } = ctx;
+    const exploreMode = flowMode === 'explore';
+
+    const log = (msg: string, level: 'info' | 'warn' | 'error' = 'info') =>
+      onLog({ timestamp: now(), level, message: msg });
+
+    let browser: Browser | null = null;
+    let context: BrowserContext | null = null;
+
+    try {
+      onStep('Launching Browser', 'active');
+      onBrowserState('launching');
+      browser = await chromium.launch({
+        headless,
+        args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'],
+        slowMo: headless ? 0 : 80,
+      });
+      context = await browser.newContext({
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        viewport: { width: 1366, height: 900 },
+        locale: 'en-US',
+      });
+      const page = await context.newPage();
+      onBrowserState('open');
+      onStep('Launching Browser', 'completed');
+
+      // Search Greenhouse boards via Google (Greenhouse doesn't have a unified search)
+      const searchUrl = `https://www.google.com/search?q=site:boards.greenhouse.io+${encodeURIComponent(role)}+${encodeURIComponent(location)}`;
+      onStep('Searching Greenhouse Jobs', 'active', searchUrl);
+      log(`Searching for Greenhouse jobs: ${searchUrl}`);
+      await page.goto(searchUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(3000);
+      onStep('Searching Greenhouse Jobs', 'completed');
+
+      // Extract Greenhouse job links from Google results
+      onStep('Collecting Job Listings', 'active');
+      const ghLinks = await page.evaluate(() => {
+        const results: Array<{ title: string; url: string; company: string }> = [];
+        const seen = new Set<string>();
+        const links = document.querySelectorAll('a[href*="boards.greenhouse.io"], a[href*="grnh.se"]');
+        for (const a of Array.from(links)) {
+          const href = (a as HTMLAnchorElement).href || '';
+          if (seen.has(href) || !href.includes('greenhouse')) continue;
+          seen.add(href);
+          const text = (a.textContent || '').trim();
+          // Try to extract company from URL: boards.greenhouse.io/companyname/jobs/id
+          let company = 'Unknown';
+          const match = href.match(/boards\.greenhouse\.io\/([^\/]+)/);
+          if (match) company = match[1].replace(/[-_]/g, ' ');
+          if (text && text.length > 3) {
+            results.push({ title: text.substring(0, 120), url: href, company });
+          }
+        }
+        return results;
+      }).catch(() => [] as Array<{ title: string; url: string; company: string }>);
+
+      log(`Found ${ghLinks.length} Greenhouse job links`);
+      onStep('Collecting Job Listings', 'completed', `${ghLinks.length} jobs found`);
+
+      if (ghLinks.length === 0) {
+        onStep('No Jobs Found', 'failed', 'No Greenhouse job listings found');
+        return;
+      }
+
+      // Process each Greenhouse job
+      const toProcess = ghLinks.slice(0, maxApplications);
+      for (let i = 0; i < toProcess.length; i++) {
+        if (isCancelled()) {
+          log('Run cancelled by user');
+          break;
+        }
+
+        const job = toProcess[i];
+        onJobProgress(i + 1, toProcess.length, job.title, job.company);
+        const stepLabel = `Job ${i + 1}: ${job.title}`;
+        onStep(stepLabel, 'active');
+        log(`[${i + 1}/${toProcess.length}] Processing: ${job.title} (${job.company})`);
+
+        try {
+          await page.goto(job.url, { waitUntil: 'domcontentloaded', timeout: 20000 });
+          await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+          await page.waitForTimeout(2000);
+
+          // Look for Greenhouse apply button
+          const applyBtn = page.locator([
+            'a:has-text("Apply for this job")',
+            'a:has-text("Apply Now")',
+            'a[href*="#app"]',
+            'button:has-text("Apply")',
+            'input[value*="Apply"]',
+          ].join(', ')).first();
+
+          const hasApply = await applyBtn.isVisible({ timeout: 3000 }).catch(() => false);
+
+          if (hasApply) {
+            if (exploreMode) {
+              onResult({
+                id: uuid(), runId, timestamp: now(), provider: 'greenhouse',
+                company: job.company, role: job.title, location,
+                jobUrl: page.url(), status: 'FORM_OPENED',
+                actionTaken: 'Explore mode — found apply button', notes: 'Greenhouse job board',
+              });
+              onStep(stepLabel, 'completed', 'Explore — apply available');
+            } else {
+              await applyBtn.click({ timeout: 3000 }).catch(() => {});
+              await page.waitForTimeout(2000);
+
+              let status: ApplicationStatus = 'APPLY_CLICKED';
+              let actionTaken = 'Clicked apply on Greenhouse';
+              let notes = '';
+
+              if (candidateProfile) {
+                try {
+                  const fillResult = await fillFormFields(page, candidateProfile, (msg) => log(`  [Fill] ${msg}`));
+                  status = fillResult.totalFilled > 0 ? 'FORM_PARTIALLY_FILLED' : 'APPLY_CLICKED';
+                  actionTaken = `Clicked apply, filled ${fillResult.totalFilled} fields`;
+                  notes = fillResult.skippedFields.length > 0 ? `Skipped: ${fillResult.skippedFields.join(', ')}` : '';
+                } catch {}
+              }
+
+              onResult({
+                id: uuid(), runId, timestamp: now(), provider: 'greenhouse',
+                company: job.company, role: job.title, location,
+                jobUrl: page.url(), status, actionTaken, notes,
+              });
+              onStep(stepLabel, 'completed', actionTaken);
+            }
+          } else {
+            onResult({
+              id: uuid(), runId, timestamp: now(), provider: 'greenhouse',
+              company: job.company, role: job.title, location,
+              jobUrl: page.url(), status: 'SEARCHED',
+              actionTaken: 'Visited page, no apply button found', notes: 'Greenhouse board',
+            });
+            onStep(stepLabel, 'completed', 'No apply button');
+          }
+        } catch (err) {
+          const errMsg = err instanceof Error ? err.message : 'error';
+          onResult({
+            id: uuid(), runId, timestamp: now(), provider: 'greenhouse',
+            company: job.company, role: job.title, location,
+            jobUrl: job.url, status: 'FAILED',
+            actionTaken: 'Error', notes: errMsg,
+          });
+          onStep(stepLabel, 'failed', errMsg);
+        }
+
+        await page.waitForTimeout(1500 + Math.random() * 1500);
+      }
+
+      log('Greenhouse processing complete');
     } finally {
       if (!ctx.headless) {
         await new Promise(r => setTimeout(r, 3000));

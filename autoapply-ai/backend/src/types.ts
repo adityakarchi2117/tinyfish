@@ -11,16 +11,21 @@ export interface CandidateProfile {
   workAuthorization?: string;
   yearsExperience?: number;
   noticePeriod?: string;
+  resumePath?: string;
+  coverLetterText?: string;
 }
 
 // ── Agent Mode ──
 export type AgentMode = 'auto' | 'tinyfish' | 'playwright';
 
 // ── Provider ──
-export type Provider = 'auto' | 'linkedin' | 'indeed' | 'generic';
+export type Provider = 'auto' | 'linkedin' | 'greenhouse' | 'lever' | 'indeed' | 'generic';
+
+// ── Flow Mode ──
+export type FlowMode = 'explore' | 'apply';
 
 // ── Run Status ──
-export type RunStatus = 'PENDING' | 'RUNNING' | 'WAITING_FOR_LOGIN' | 'COMPLETED' | 'FAILED';
+export type RunStatus = 'PENDING' | 'RUNNING' | 'WAITING_FOR_LOGIN' | 'PAUSED' | 'COMPLETED' | 'FAILED' | 'CANCELLED';
 
 // ── Application Status ──
 export type ApplicationStatus =
@@ -32,11 +37,13 @@ export type ApplicationStatus =
   | 'FORM_PARTIALLY_FILLED'
   | 'FORM_FILLED'
   | 'NEXT_STEP_CLICKED'
+  | 'REVIEW_READY'
   | 'SUBMITTED'
   | 'EXTERNAL_REDIRECT'
   | 'LOGIN_REQUIRED'
   | 'LOGIN_CONFIRMED'
   | 'LIMITED_PROFILE'
+  | 'CAPTCHA_REQUIRED'
   | 'SKIPPED'
   | 'FAILED';
 
@@ -53,6 +60,7 @@ export interface ApplicationResult {
   status: ApplicationStatus;
   actionTaken: string;
   notes: string;
+  screenshotPath?: string;
 }
 
 // ── Log Entry ──
@@ -76,10 +84,11 @@ export interface WorkflowStep {
 
 // ── Run Summary ──
 export interface RunSummaryMetrics {
-  jobsFound: number;
+  totalJobsFound: number;
   jobsVisited: number;
-  appliesAttempted: number;
-  detailsAutofilled: number;
+  applyFlowsOpened: number;
+  formsPartiallyFilled: number;
+  formsFilled: number;
   submitted: number;
   skipped: number;
   failed: number;
@@ -96,6 +105,7 @@ export interface RunRecord {
   maxApplications: number;
   mode: AgentMode;
   provider: Provider;
+  flowMode: FlowMode;
   headless: boolean;
   candidateProfile?: CandidateProfile;
   status: RunStatus;
@@ -104,22 +114,28 @@ export interface RunRecord {
   results: ApplicationResult[];
   summary?: string;
   metrics?: RunSummaryMetrics;
-  exploreMode: boolean;
-  streamingUrl?: string;
-  currentJobIndex?: number;
-  currentJobTitle?: string;
-  currentJobCompany?: string;
+  currentContext?: {
+    currentJobIndex?: number;
+    currentJobTitle?: string;
+    currentJobCompany?: string;
+    currentUrl?: string;
+  };
   browserState?: string;
+  cancelled?: boolean;
 }
 
 // ── API Request ──
 export interface RunRequest {
   role: string;
   location: string;
-  maxApplications: number;
+  maxApplications?: number;
   mode?: AgentMode;
   provider?: Provider;
   headless?: boolean;
-  exploreMode?: boolean;
+  flowMode?: FlowMode;
+  backendMode?: AgentMode;
+  visibleBrowser?: boolean;
+  dailyLimit?: number;
+  rateDelay?: number;
   candidateProfile?: CandidateProfile;
 }

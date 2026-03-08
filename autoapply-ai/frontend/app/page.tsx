@@ -6,17 +6,18 @@ const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
 
 // ── Types ──
 type AgentMode = "auto" | "tinyfish" | "playwright";
-type Provider = "auto" | "linkedin" | "indeed" | "generic";
-type RunStatus = "PENDING" | "RUNNING" | "WAITING_FOR_LOGIN" | "COMPLETED" | "FAILED";
+type Provider = "auto" | "linkedin" | "indeed" | "greenhouse" | "lever" | "generic";
+type FlowMode = "explore" | "apply";
+type RunStatus = "PENDING" | "RUNNING" | "WAITING_FOR_LOGIN" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
 type AppStatus =
   | "SEARCHED" | "OPENED" | "EASY_APPLY_CLICKED" | "APPLY_CLICKED"
   | "FORM_OPENED" | "FORM_PARTIALLY_FILLED" | "FORM_FILLED" | "NEXT_STEP_CLICKED"
   | "SUBMITTED" | "EXTERNAL_REDIRECT" | "LOGIN_REQUIRED" | "LOGIN_CONFIRMED"
-  | "LIMITED_PROFILE" | "SKIPPED" | "FAILED";
+  | "LIMITED_PROFILE" | "SKIPPED" | "FAILED" | "REVIEW_READY" | "CAPTCHA_REQUIRED";
 
 interface LogEntry { timestamp: string; level: string; message: string; }
 interface WorkflowStep { id: string; timestamp: string; label: string; state: string; details?: string; }
-interface Metrics { jobsFound: number; jobsVisited: number; appliesAttempted: number; detailsAutofilled: number; submitted: number; skipped: number; failed: number; externalRedirects: number; }
+interface Metrics { totalJobsFound: number; jobsVisited: number; applyFlowsOpened: number; formsPartiallyFilled: number; formsFilled: number; submitted: number; skipped: number; failed: number; externalRedirects: number; }
 interface AppResult { id: string; provider: string; company: string; role: string; location: string; jobUrl: string; status: AppStatus; actionTaken: string; notes: string; timestamp: string; }
 interface Run {
   id: string; createdAt: string; role: string; location: string;
@@ -48,6 +49,8 @@ const STATUS_CFG: Record<string, { icon: string; color: string; bg: string }> = 
   LIMITED_PROFILE:       { icon: "⚠️", color: "text-amber-400",   bg: "bg-amber-950/40" },
   SKIPPED:               { icon: "⏭️", color: "text-yellow-400",  bg: "bg-yellow-950/40" },
   FAILED:                { icon: "❌", color: "text-red-400",     bg: "bg-red-950/40" },
+  REVIEW_READY:          { icon: "👁️", color: "text-purple-400",  bg: "bg-purple-950/40" },
+  CAPTCHA_REQUIRED:      { icon: "🤖", color: "text-orange-400",  bg: "bg-orange-950/40" },
 };
 
 const STEP_COLORS: Record<string, string> = {
@@ -67,7 +70,7 @@ export default function Home() {
   const [provider, setProvider] = useState<Provider>("linkedin");
   const [headless, setHeadless] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const [exploreMode, setExploreMode] = useState(false);
+  const [flowMode, setFlowMode] = useState<FlowMode>("apply");
 
   // Candidate profile
   const [fullName, setFullName] = useState("Aditya Karchi");
@@ -173,7 +176,7 @@ export default function Home() {
         if (!r.ok) return;
         const run: Run = await r.json();
         setCurrentRun(run);
-        if (run.status === "COMPLETED" || run.status === "FAILED") {
+        if (run.status === "COMPLETED" || run.status === "FAILED" || run.status === "CANCELLED") {
           if (pollRef.current) clearInterval(pollRef.current);
           pollRef.current = null;
           setIsRunning(false);
@@ -214,7 +217,7 @@ export default function Home() {
         body: JSON.stringify({
           role: role.trim(), location: location.trim(),
           maxApplications: maxApps, mode, provider, headless,
-          exploreMode,
+          flowMode,
           candidateProfile,
         }),
       });
@@ -242,6 +245,14 @@ export default function Home() {
       setError(err instanceof Error ? err.message : "Network error");
       setIsRunning(false);
     }
+  }
+
+  // ── Cancel Run ──
+  async function handleCancel() {
+    if (!currentRun) return;
+    try {
+      await fetch(`${API}/api/run/${currentRun.id}/cancel`, { method: "POST" });
+    } catch {}
   }
 
   // ── Load historical run ──
@@ -298,6 +309,8 @@ export default function Home() {
                 currentRun.status === "RUNNING" ? "bg-red-950/50 text-red-400 border border-red-800/30" :
                 currentRun.status === "WAITING_FOR_LOGIN" ? "bg-yellow-950/50 text-yellow-400 border border-yellow-800/30" :
                 currentRun.status === "FAILED" ? "bg-red-950/60 text-red-400 border border-red-800/40" :
+                currentRun.status === "CANCELLED" ? "bg-orange-950/50 text-orange-400 border border-orange-800/30" :
+                currentRun.status === "PAUSED" ? "bg-amber-950/50 text-amber-400 border border-amber-800/30" :
                 "bg-neutral-900 text-neutral-400 border border-neutral-800/40"
               }`}>
                 {currentRun.status === "WAITING_FOR_LOGIN" ? "AWAITING LOGIN" : currentRun.status}
@@ -359,6 +372,8 @@ export default function Home() {
                       <option value="auto">Auto</option>
                       <option value="linkedin">LinkedIn</option>
                       <option value="indeed">Indeed</option>
+                      <option value="greenhouse">Greenhouse</option>
+                      <option value="lever">Lever</option>
                       <option value="generic">Generic</option>
                     </select>
                   </div>
@@ -383,29 +398,29 @@ export default function Home() {
 
                 {/* Mode Toggle: Explore vs Apply */}
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => setExploreMode(false)} disabled={isRunning}
+                  <button type="button" onClick={() => setFlowMode("apply")} disabled={isRunning}
                     className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all border ${
-                      !exploreMode
+                      flowMode === "apply"
                         ? "bg-gradient-to-r from-red-600/20 to-red-700/10 text-red-400 border-red-500/30 shadow-sm"
                         : "bg-[#141414] text-neutral-500 border-white/[0.06] hover:text-neutral-300"
                     }`}>
                     Apply Mode
                   </button>
-                  <button type="button" onClick={() => setExploreMode(true)} disabled={isRunning}
+                  <button type="button" onClick={() => setFlowMode("explore")} disabled={isRunning}
                     className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all border ${
-                      exploreMode
+                      flowMode === "explore"
                         ? "bg-gradient-to-r from-blue-600/20 to-blue-700/10 text-blue-400 border-blue-500/30 shadow-sm"
                         : "bg-[#141414] text-neutral-500 border-white/[0.06] hover:text-neutral-300"
                     }`}>
                     Explore Mode
                   </button>
                 </div>
-                {exploreMode && (
+                {flowMode === "explore" && (
                   <p className="text-[10px] text-blue-400/80 bg-blue-950/30 border border-blue-900/20 rounded-lg px-3 py-2">
                     Explore mode: searches, opens listings, and detects apply flows — but does not fill or submit applications.
                   </p>
                 )}
-                {!exploreMode && (!fullName.trim() || !email.trim() || !phone.trim() || !profLocation.trim()) && (
+                {flowMode === "apply" && (!fullName.trim() || !email.trim() || !phone.trim() || !profLocation.trim()) && (
                   <p className="text-[10px] text-amber-400/80 bg-amber-950/30 border border-amber-900/20 rounded-lg px-3 py-2">
                     Apply mode requires Full Name, Email, Phone, and Location. Missing fields will limit auto-fill. Open Candidate Profile below to add details.
                   </p>
@@ -453,6 +468,13 @@ export default function Home() {
                     <><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Run AutoApply</>
                   )}
                 </button>
+                {isRunning && (
+                  <button type="button" onClick={handleCancel}
+                    className="w-full py-2.5 mt-2 bg-[#141414] hover:bg-red-950/30 border border-white/[0.06] hover:border-red-500/30 rounded-xl text-xs font-bold text-neutral-400 hover:text-red-400 transition-all flex items-center justify-center gap-2">
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
+                    Cancel Run
+                  </button>
+                )}
               </div>
             </form>
 
@@ -526,10 +548,10 @@ export default function Home() {
             {metrics && (
               <div className="grid grid-cols-4 sm:grid-cols-7 gap-2.5 animate-fade-in">
                 {[
-                  { label: "Found", value: metrics.jobsFound, color: "text-red-400" },
+                  { label: "Found", value: metrics.totalJobsFound, color: "text-red-400" },
                   { label: "Visited", value: metrics.jobsVisited, color: "text-orange-400" },
-                  { label: "Applied", value: metrics.appliesAttempted, color: "text-emerald-400" },
-                  { label: "Autofilled", value: metrics.detailsAutofilled, color: "text-amber-400" },
+                  { label: "Flows", value: metrics.applyFlowsOpened, color: "text-emerald-400" },
+                  { label: "Filled", value: metrics.formsFilled, color: "text-amber-400" },
                   { label: "Submitted", value: metrics.submitted, color: "text-green-400" },
                   { label: "Skipped", value: metrics.skipped, color: "text-yellow-400" },
                   { label: "Failed", value: metrics.failed, color: "text-red-500" },
@@ -761,7 +783,7 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-                  {["LinkedIn", "Indeed", "Generic"].map(p => (
+                  {["LinkedIn", "Indeed", "Greenhouse", "Lever", "Generic"].map(p => (
                     <span key={p} className="text-[10px] bg-[#141414] text-neutral-400 px-4 py-1.5 rounded-full border border-white/[0.06] font-medium">
                       {p} supported
                     </span>

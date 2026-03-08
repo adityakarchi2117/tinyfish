@@ -3062,5 +3062,107 @@
       "externalRedirects": 0
     },
     "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+  },
+  {
+    "id": "267c4870-7cb6-4807-b3e3-784aad6519a2",
+    "createdAt": "2026-03-08T08:06:53.587Z",
+    "updatedAt": "2026-03-08T08:07:05.671Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "auto",
+    "provider": "linkedin",
+    "flowMode": "explore",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "CANCELLED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T08:06:53.587Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T08:06:53.588Z",
+        "level": "info",
+        "message": "Using tinyfish adapter | Provider: linkedin | Flow: explore"
+      },
+      {
+        "timestamp": "2026-03-08T08:06:53.588Z",
+        "level": "info",
+        "message": "Connecting to TinyFish Web Agent (Explore mode)..."
+      },
+      {
+        "timestamp": "2026-03-08T08:06:54.722Z",
+        "level": "info",
+        "message": "TinyFish agent started on linkedin, receiving events..."
+      },
+      {
+        "timestamp": "2026-03-08T08:07:00.005Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-1e343843-e806-46eb-ad75-4aef0b35aeea.lax1-tinyfish.unikraft.app/stream/0"
+      }
+    ],
+    "steps": [
+      {
+        "id": "fdf3057b-30ef-423c-ba1b-4636d2c09937",
+        "timestamp": "2026-03-08T08:06:53.587Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "6646810d-fe37-4488-a13a-e599706e53de",
+        "timestamp": "2026-03-08T08:06:53.587Z",
+        "label": "Profile Incomplete",
+        "state": "skipped",
+        "details": "Downgraded to Explore mode — missing required fields"
+      },
+      {
+        "id": "54243142-f4d0-491e-aad1-991b925d228e",
+        "timestamp": "2026-03-08T08:06:53.588Z",
+        "label": "TinyFish Agent Starting",
+        "state": "active",
+        "details": "Connecting to TinyFish cloud agent (Explore mode)"
+      },
+      {
+        "id": "b271773c-d570-4c54-9d54-75bbd12237c8",
+        "timestamp": "2026-03-08T08:06:54.722Z",
+        "label": "TinyFish Agent Running",
+        "state": "active",
+        "details": "Receiving live events"
+      }
+    ],
+    "results": [],
+    "browserState": "tinyfish_running",
+    "currentContext": {},
+    "cancelled": true,
+    "metrics": {
+      "totalJobsFound": 0,
+      "jobsVisited": 0,
+      "applyFlowsOpened": 0,
+      "formsPartiallyFilled": 0,
+      "formsFilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Run cancelled by user"
   }
 ]

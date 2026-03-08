@@ -1,5 +1,5 @@
 import { v4 as uuid } from 'uuid';
-import { RunRecord, RunRequest, LogEntry, ApplicationResult, AgentMode, Provider, WorkflowStep, RunSummaryMetrics, StepState } from './types';
+import { RunRecord, RunRequest, LogEntry, ApplicationResult, AgentMode, Provider, WorkflowStep, RunSummaryMetrics, StepState, FlowMode } from './types';
 import { persistRun, loadRuns, getPersistedRun } from './storage';
 import { PlaywrightAgentAdapter } from './agents/playwright-adapter';
 import { TinyFishAgentAdapter } from './agents/tinyfish-adapter';
@@ -28,19 +28,21 @@ function getAdapter(mode: AgentMode): AgentAdapter {
   }
 }
 
-function resolveProvider(provider: Provider): 'linkedin' | 'indeed' | 'generic' {
+function resolveProvider(provider: Provider): 'linkedin' | 'greenhouse' | 'lever' | 'indeed' | 'generic' {
   if (provider === 'auto') {
-    return (config.defaultProvider === 'auto' ? 'linkedin' : config.defaultProvider) as 'linkedin' | 'indeed' | 'generic';
+    const dp = config.defaultProvider;
+    return (dp === 'auto' ? 'linkedin' : dp) as 'linkedin' | 'greenhouse' | 'lever' | 'indeed' | 'generic';
   }
   return provider;
 }
 
 function computeMetrics(results: ApplicationResult[]): RunSummaryMetrics {
   return {
-    jobsFound: results.length,
+    totalJobsFound: results.length,
     jobsVisited: results.filter(r => r.status !== 'SEARCHED').length,
-    appliesAttempted: results.filter(r => ['EASY_APPLY_CLICKED', 'APPLY_CLICKED', 'FORM_PARTIALLY_FILLED', 'FORM_FILLED', 'SUBMITTED'].includes(r.status)).length,
-    detailsAutofilled: results.filter(r => ['FORM_PARTIALLY_FILLED', 'FORM_FILLED'].includes(r.status)).length,
+    applyFlowsOpened: results.filter(r => ['EASY_APPLY_CLICKED', 'APPLY_CLICKED', 'FORM_OPENED', 'FORM_PARTIALLY_FILLED', 'FORM_FILLED', 'REVIEW_READY', 'SUBMITTED'].includes(r.status)).length,
+    formsPartiallyFilled: results.filter(r => r.status === 'FORM_PARTIALLY_FILLED').length,
+    formsFilled: results.filter(r => ['FORM_FILLED', 'REVIEW_READY', 'SUBMITTED'].includes(r.status)).length,
     submitted: results.filter(r => r.status === 'SUBMITTED').length,
     skipped: results.filter(r => r.status === 'SKIPPED').length,
     failed: results.filter(r => r.status === 'FAILED').length,
@@ -49,10 +51,13 @@ function computeMetrics(results: ApplicationResult[]): RunSummaryMetrics {
 }
 
 export function startRun(req: RunRequest): RunRecord {
-  // Determine explore mode: explicit flag, or auto if minimal profile is missing
+  // Determine flow mode: explicit, or auto-downgrade if minimal profile is missing
   const profile = req.candidateProfile;
   const hasMinimalProfile = !!(profile?.fullName && profile?.email && profile?.phone && profile?.location);
-  const exploreMode = req.exploreMode ?? !hasMinimalProfile;
+  let flowMode: FlowMode = req.flowMode || config.defaultFlowMode;
+  if (flowMode === 'apply' && !hasMinimalProfile) {
+    flowMode = 'explore'; // auto-downgrade
+  }
 
   const run: RunRecord = {
     id: uuid(),
@@ -63,14 +68,15 @@ export function startRun(req: RunRequest): RunRecord {
     maxApplications: Math.min(req.maxApplications || 3, 10),
     mode: req.mode || 'auto',
     provider: req.provider || 'linkedin',
+    flowMode,
     headless: req.headless ?? config.headless,
     candidateProfile: req.candidateProfile,
-    exploreMode,
     status: 'PENDING',
     logs: [],
     steps: [],
     results: [],
     browserState: 'idle',
+    currentContext: {},
   };
 
   runs.set(run.id, run);
@@ -88,6 +94,20 @@ export function startRun(req: RunRequest): RunRecord {
   });
 
   return run;
+}
+
+export function cancelRun(id: string): boolean {
+  const run = runs.get(id);
+  if (!run || run.status === 'COMPLETED' || run.status === 'FAILED' || run.status === 'CANCELLED') return false;
+  run.cancelled = true;
+  run.status = 'CANCELLED';
+  run.updatedAt = new Date().toISOString();
+  run.metrics = computeMetrics(run.results);
+  run.summary = 'Run cancelled by user';
+  persistRun(run);
+  emitStatus(run.id, 'CANCELLED');
+  emitDone(run.id);
+  return true;
 }
 
 function addStep(run: RunRecord, label: string, state: StepState, details?: string): WorkflowStep {
@@ -122,6 +142,14 @@ async function executeRun(run: RunRecord) {
 
   const initStep = addStep(run, 'Initialized', 'completed');
 
+  // Log flow mode downgrade if it happened
+  if (run.flowMode === 'explore' && run.candidateProfile) {
+    const p = run.candidateProfile;
+    if (!(p.fullName && p.email && p.phone && p.location)) {
+      addStep(run, 'Profile Incomplete', 'skipped', 'Downgraded to Explore mode — missing required fields');
+    }
+  }
+
   const addLog = (entry: LogEntry) => {
     run.logs.push(entry);
     run.updatedAt = new Date().toISOString();
@@ -147,9 +175,11 @@ async function executeRun(run: RunRecord) {
   };
 
   const onJobProgress = (index: number, total: number, title?: string, company?: string) => {
-    run.currentJobIndex = index;
-    run.currentJobTitle = title;
-    run.currentJobCompany = company;
+    run.currentContext = {
+      currentJobIndex: index,
+      currentJobTitle: title,
+      currentJobCompany: company,
+    };
     run.updatedAt = new Date().toISOString();
     emitJobProgress(run.id, { index, total, title, company });
   };
@@ -167,7 +197,7 @@ async function executeRun(run: RunRecord) {
     addLog({
       timestamp: new Date().toISOString(),
       level: 'info',
-      message: `Using ${adapter.name} adapter`,
+      message: `Using ${adapter.name} adapter | Provider: ${run.provider} | Flow: ${run.flowMode}`,
     });
 
     const resolvedProvider = resolveProvider(run.provider);
@@ -179,7 +209,7 @@ async function executeRun(run: RunRecord) {
       maxApplications: run.maxApplications,
       provider: resolvedProvider,
       headless: run.headless,
-      exploreMode: run.exploreMode,
+      flowMode: run.flowMode,
       candidateProfile: run.candidateProfile,
       onLog: addLog,
       onResult: addResult,
@@ -187,6 +217,7 @@ async function executeRun(run: RunRecord) {
       onBrowserState,
       onJobProgress,
       onStatusChange,
+      isCancelled: () => !!run.cancelled,
     };
 
     const TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes max
@@ -197,21 +228,27 @@ async function executeRun(run: RunRecord) {
       ),
     ]);
 
-    run.status = 'COMPLETED';
+    if (run.cancelled) {
+      run.status = 'CANCELLED';
+    } else {
+      run.status = 'COMPLETED';
+    }
     run.metrics = computeMetrics(run.results);
     const m = run.metrics;
-    run.summary = `Found ${m.jobsFound} job(s). Visited ${m.jobsVisited}. Applied ${m.appliesAttempted}. Autofilled ${m.detailsAutofilled}. Submitted ${m.submitted}. Skipped ${m.skipped}. Failed ${m.failed}.`;
+    run.summary = `Found ${m.totalJobsFound} job(s). Visited ${m.jobsVisited}. Apply flows ${m.applyFlowsOpened}. Filled ${m.formsFilled}. Submitted ${m.submitted}. Skipped ${m.skipped}. Failed ${m.failed}.`;
     addStep(run, 'Run Completed', 'completed', run.summary);
     addLog({ timestamp: new Date().toISOString(), level: 'info', message: run.summary });
-    emitStatus(run.id, 'COMPLETED');
+    emitStatus(run.id, run.status);
   } catch (err) {
-    run.status = 'FAILED';
-    const msg = err instanceof Error ? err.message : 'Unknown error';
-    addLog({ timestamp: new Date().toISOString(), level: 'error', message: `Run failed: ${msg}` });
-    run.summary = `Run failed: ${msg}`;
-    run.metrics = computeMetrics(run.results);
-    addStep(run, 'Run Failed', 'failed', msg);
-    emitStatus(run.id, 'FAILED');
+    if (!run.cancelled) {
+      run.status = 'FAILED';
+      const msg = err instanceof Error ? err.message : 'Unknown error';
+      addLog({ timestamp: new Date().toISOString(), level: 'error', message: `Run failed: ${msg}` });
+      run.summary = `Run failed: ${msg}`;
+      run.metrics = computeMetrics(run.results);
+      addStep(run, 'Run Failed', 'failed', msg);
+      emitStatus(run.id, 'FAILED');
+    }
   }
 
   run.updatedAt = new Date().toISOString();
