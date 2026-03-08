@@ -1,0 +1,245 @@
+import { v4 as uuid } from 'uuid';
+import { RunRecord, RunRequest, LogEntry, ApplicationResult, AgentMode, Provider, WorkflowStep, RunSummaryMetrics, StepState } from './types';
+import { persistRun, loadRuns, getPersistedRun } from './storage';
+import { PlaywrightAgentAdapter } from './agents/playwright-adapter';
+import { TinyFishAgentAdapter } from './agents/tinyfish-adapter';
+import { AgentAdapter, AgentContext } from './agents/adapter';
+import { emitLog, emitResult, emitStep, emitStatus, emitMetrics, emitJobProgress, emitBrowserState, emitDone, cleanupRunEmitter } from './events';
+import { config } from './config';
+
+const runs = new Map<string, RunRecord>();
+
+function getAdapter(mode: AgentMode): AgentAdapter {
+  const tinyfish = new TinyFishAgentAdapter();
+  const playwright = new PlaywrightAgentAdapter();
+
+  switch (mode) {
+    case 'tinyfish':
+      if (!tinyfish.isAvailable()) throw new Error('TinyFish API key not configured. Set TINYFISH_API_KEY in .env');
+      return tinyfish;
+    case 'playwright':
+      if (!playwright.isAvailable()) throw new Error('Playwright not installed');
+      return playwright;
+    case 'auto':
+    default:
+      if (tinyfish.isAvailable()) return tinyfish;
+      if (playwright.isAvailable()) return playwright;
+      throw new Error('No agent adapter available. Install playwright or set TINYFISH_API_KEY.');
+  }
+}
+
+function resolveProvider(provider: Provider): 'linkedin' | 'indeed' | 'generic' {
+  if (provider === 'auto') {
+    return (config.defaultProvider === 'auto' ? 'linkedin' : config.defaultProvider) as 'linkedin' | 'indeed' | 'generic';
+  }
+  return provider;
+}
+
+function computeMetrics(results: ApplicationResult[]): RunSummaryMetrics {
+  return {
+    jobsFound: results.length,
+    jobsVisited: results.filter(r => r.status !== 'SEARCHED').length,
+    appliesAttempted: results.filter(r => ['EASY_APPLY_CLICKED', 'APPLY_CLICKED', 'FORM_PARTIALLY_FILLED', 'FORM_FILLED', 'SUBMITTED'].includes(r.status)).length,
+    detailsAutofilled: results.filter(r => ['FORM_PARTIALLY_FILLED', 'FORM_FILLED'].includes(r.status)).length,
+    submitted: results.filter(r => r.status === 'SUBMITTED').length,
+    skipped: results.filter(r => r.status === 'SKIPPED').length,
+    failed: results.filter(r => r.status === 'FAILED').length,
+    externalRedirects: results.filter(r => r.status === 'EXTERNAL_REDIRECT').length,
+  };
+}
+
+export function startRun(req: RunRequest): RunRecord {
+  // Determine explore mode: explicit flag, or auto if minimal profile is missing
+  const profile = req.candidateProfile;
+  const hasMinimalProfile = !!(profile?.fullName && profile?.email && profile?.phone && profile?.location);
+  const exploreMode = req.exploreMode ?? !hasMinimalProfile;
+
+  const run: RunRecord = {
+    id: uuid(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    role: req.role,
+    location: req.location,
+    maxApplications: Math.min(req.maxApplications || 3, 10),
+    mode: req.mode || 'auto',
+    provider: req.provider || 'linkedin',
+    headless: req.headless ?? config.headless,
+    candidateProfile: req.candidateProfile,
+    exploreMode,
+    status: 'PENDING',
+    logs: [],
+    steps: [],
+    results: [],
+    browserState: 'idle',
+  };
+
+  runs.set(run.id, run);
+
+  executeRun(run).catch(err => {
+    console.error(`[Run ${run.id}] Fatal:`, err);
+    run.status = 'FAILED';
+    run.summary = `Fatal: ${err instanceof Error ? err.message : 'Unknown error'}`;
+    run.updatedAt = new Date().toISOString();
+    run.metrics = computeMetrics(run.results);
+    persistRun(run);
+    emitStatus(run.id, 'FAILED');
+    emitDone(run.id);
+    cleanupRunEmitter(run.id);
+  });
+
+  return run;
+}
+
+function addStep(run: RunRecord, label: string, state: StepState, details?: string): WorkflowStep {
+  const step: WorkflowStep = {
+    id: uuid(),
+    timestamp: new Date().toISOString(),
+    label,
+    state,
+    details,
+  };
+  run.steps.push(step);
+  run.updatedAt = new Date().toISOString();
+  emitStep(run.id, step);
+  return step;
+}
+
+function updateStep(run: RunRecord, stepId: string, state: StepState, details?: string) {
+  const step = run.steps.find(s => s.id === stepId);
+  if (step) {
+    step.state = state;
+    step.timestamp = new Date().toISOString();
+    if (details) step.details = details;
+    run.updatedAt = new Date().toISOString();
+    emitStep(run.id, step);
+  }
+}
+
+async function executeRun(run: RunRecord) {
+  run.status = 'RUNNING';
+  run.updatedAt = new Date().toISOString();
+  emitStatus(run.id, 'RUNNING');
+
+  const initStep = addStep(run, 'Initialized', 'completed');
+
+  const addLog = (entry: LogEntry) => {
+    run.logs.push(entry);
+    run.updatedAt = new Date().toISOString();
+    emitLog(run.id, entry);
+  };
+
+  const addResult = (result: ApplicationResult) => {
+    run.results.push(result);
+    run.updatedAt = new Date().toISOString();
+    run.metrics = computeMetrics(run.results);
+    emitResult(run.id, result);
+    emitMetrics(run.id, run.metrics);
+  };
+
+  const onStep = (label: string, state: StepState, details?: string) => {
+    addStep(run, label, state, details);
+  };
+
+  const onBrowserState = (state: string) => {
+    run.browserState = state;
+    run.updatedAt = new Date().toISOString();
+    emitBrowserState(run.id, state);
+  };
+
+  const onJobProgress = (index: number, total: number, title?: string, company?: string) => {
+    run.currentJobIndex = index;
+    run.currentJobTitle = title;
+    run.currentJobCompany = company;
+    run.updatedAt = new Date().toISOString();
+    emitJobProgress(run.id, { index, total, title, company });
+  };
+
+  const onStatusChange = (status: 'WAITING_FOR_LOGIN' | 'RUNNING') => {
+    run.status = status;
+    run.updatedAt = new Date().toISOString();
+    emitStatus(run.id, status);
+  };
+
+  try {
+    addLog({ timestamp: new Date().toISOString(), level: 'info', message: 'Initializing agent...' });
+
+    const adapter = getAdapter(run.mode);
+    addLog({
+      timestamp: new Date().toISOString(),
+      level: 'info',
+      message: `Using ${adapter.name} adapter`,
+    });
+
+    const resolvedProvider = resolveProvider(run.provider);
+
+    const ctx: AgentContext = {
+      runId: run.id,
+      role: run.role,
+      location: run.location,
+      maxApplications: run.maxApplications,
+      provider: resolvedProvider,
+      headless: run.headless,
+      exploreMode: run.exploreMode,
+      candidateProfile: run.candidateProfile,
+      onLog: addLog,
+      onResult: addResult,
+      onStep,
+      onBrowserState,
+      onJobProgress,
+      onStatusChange,
+    };
+
+    const TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes max
+    await Promise.race([
+      adapter.execute(ctx),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Agent execution timed out after 10 minutes')), TIMEOUT_MS)
+      ),
+    ]);
+
+    run.status = 'COMPLETED';
+    run.metrics = computeMetrics(run.results);
+    const m = run.metrics;
+    run.summary = `Found ${m.jobsFound} job(s). Visited ${m.jobsVisited}. Applied ${m.appliesAttempted}. Autofilled ${m.detailsAutofilled}. Submitted ${m.submitted}. Skipped ${m.skipped}. Failed ${m.failed}.`;
+    addStep(run, 'Run Completed', 'completed', run.summary);
+    addLog({ timestamp: new Date().toISOString(), level: 'info', message: run.summary });
+    emitStatus(run.id, 'COMPLETED');
+  } catch (err) {
+    run.status = 'FAILED';
+    const msg = err instanceof Error ? err.message : 'Unknown error';
+    addLog({ timestamp: new Date().toISOString(), level: 'error', message: `Run failed: ${msg}` });
+    run.summary = `Run failed: ${msg}`;
+    run.metrics = computeMetrics(run.results);
+    addStep(run, 'Run Failed', 'failed', msg);
+    emitStatus(run.id, 'FAILED');
+  }
+
+  run.updatedAt = new Date().toISOString();
+  run.browserState = 'closed';
+  persistRun(run);
+  emitDone(run.id);
+
+  // Clean up emitter after a delay to let SSE clients receive final events
+  setTimeout(() => cleanupRunEmitter(run.id), 5000);
+}
+
+export function getRun(id: string): RunRecord | undefined {
+  return runs.get(id) || getPersistedRun(id);
+}
+
+export function getAllRuns(): RunRecord[] {
+  const persisted = loadRuns();
+  const merged = new Map<string, RunRecord>();
+  for (const r of persisted) merged.set(r.id, r);
+  for (const [id, r] of runs) merged.set(id, r);
+  return Array.from(merged.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export function getActiveMode(): string {
+  const tinyfish = new TinyFishAgentAdapter();
+  const playwright = new PlaywrightAgentAdapter();
+  if (tinyfish.isAvailable() && playwright.isAvailable()) return 'auto (tinyfish + playwright)';
+  if (tinyfish.isAvailable()) return 'tinyfish';
+  if (playwright.isAvailable()) return 'playwright';
+  return 'none';
+}

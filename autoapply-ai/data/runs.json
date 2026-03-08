@@ -1,0 +1,1366 @@
+[
+  {
+    "id": "e5cc9aee-f1a7-47ab-b51b-18397be6c705",
+    "createdAt": "2026-03-07T08:22:31.009Z",
+    "updatedAt": "2026-03-07T08:26:33.085Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "auto",
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T08:22:31.009Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:22:31.009Z",
+        "level": "info",
+        "message": "Using tinyfish adapter"
+      },
+      {
+        "timestamp": "2026-03-07T08:22:31.009Z",
+        "level": "info",
+        "message": "Connecting to TinyFish Web Agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:22:32.236Z",
+        "level": "info",
+        "message": "TinyFish agent started, receiving events..."
+      },
+      {
+        "timestamp": "2026-03-07T08:22:36.903Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-029d3121-c19b-4788-a26c-f8ef966daac7.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:22:41.528Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-029d3121-c19b-4788-a26c-f8ef966daac7.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:23:24.366Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:23:45.365Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:24:01.306Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:24:25.745Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:24:33.678Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:24:40.863Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/2"
+      },
+      {
+        "timestamp": "2026-03-07T08:25:02.991Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/2"
+      },
+      {
+        "timestamp": "2026-03-07T08:25:10.646Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/2"
+      },
+      {
+        "timestamp": "2026-03-07T08:25:15.285Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/2"
+      },
+      {
+        "timestamp": "2026-03-07T08:25:22.544Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/3"
+      },
+      {
+        "timestamp": "2026-03-07T08:25:59.639Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/3"
+      },
+      {
+        "timestamp": "2026-03-07T08:26:08.226Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/3"
+      },
+      {
+        "timestamp": "2026-03-07T08:26:12.391Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/3"
+      },
+      {
+        "timestamp": "2026-03-07T08:26:20.585Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-432c993c-9bc8-468e-8182-cf4e6b06de73.lax1-tinyfish.unikraft.app/stream/3"
+      },
+      {
+        "timestamp": "2026-03-07T08:26:32.979Z",
+        "level": "info",
+        "message": "Agent: COMPLETED"
+      },
+      {
+        "timestamp": "2026-03-07T08:26:33.085Z",
+        "level": "info",
+        "message": "TinyFish agent completed. 1 job(s) processed."
+      },
+      {
+        "timestamp": "2026-03-07T08:26:33.085Z",
+        "level": "info",
+        "message": "Processed 1 job(s). 0 application action(s) taken."
+      }
+    ],
+    "results": [
+      {
+        "id": "234b6554-281b-48cd-a3d8-140e93179d39",
+        "runId": "e5cc9aee-f1a7-47ab-b51b-18397be6c705",
+        "timestamp": "2026-03-07T08:26:33.085Z",
+        "site": "indeed.com",
+        "company": "Various",
+        "role": "Machine Learning Engineer",
+        "location": "Bangalore",
+        "jobUrl": "",
+        "status": "FAILED",
+        "actionTaken": "Agent completed",
+        "notes": "No output from agent"
+      }
+    ],
+    "summary": "Processed 1 job(s). 0 application action(s) taken."
+  },
+  {
+    "id": "5ed025cb-08c2-46e0-9e1d-e23a6486762c",
+    "createdAt": "2026-03-07T08:29:27.800Z",
+    "updatedAt": "2026-03-07T08:32:17.482Z",
+    "role": "Software Engineer",
+    "location": "Bangalore",
+    "maxApplications": 2,
+    "mode": "playwright",
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T08:29:27.802Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:29:27.803Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-07T08:29:27.803Z",
+        "level": "info",
+        "message": "Launching browser..."
+      },
+      {
+        "timestamp": "2026-03-07T08:29:29.260Z",
+        "level": "info",
+        "message": "Opening Indeed..."
+      },
+      {
+        "timestamp": "2026-03-07T08:29:32.708Z",
+        "level": "info",
+        "message": "Searching: \"Software Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-07T08:29:40.149Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-07T08:29:40.682Z",
+        "level": "info",
+        "message": "Found 16 listings on page"
+      },
+      {
+        "timestamp": "2026-03-07T08:29:40.682Z",
+        "level": "info",
+        "message": "[1/2] Processing: Software Engineer 1 at Procore"
+      },
+      {
+        "timestamp": "2026-03-07T08:31:33.014Z",
+        "level": "info",
+        "message": "[1/2] → SKIPPED — Clicked apply (external)"
+      },
+      {
+        "timestamp": "2026-03-07T08:31:34.519Z",
+        "level": "info",
+        "message": "[2/2] Processing: Software Engineer 1 at Zynga"
+      },
+      {
+        "timestamp": "2026-03-07T08:32:13.324Z",
+        "level": "info",
+        "message": "[2/2] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-07T08:32:14.835Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-07T08:32:17.482Z",
+        "level": "info",
+        "message": "Processed 2 job(s). 1 application action(s) taken."
+      }
+    ],
+    "results": [
+      {
+        "id": "751505dc-c77b-4457-9356-1536994e2a6a",
+        "runId": "5ed025cb-08c2-46e0-9e1d-e23a6486762c",
+        "timestamp": "2026-03-07T08:29:40.682Z",
+        "site": "indeed.com",
+        "company": "Procore",
+        "role": "Software Engineer 1",
+        "location": "Bangalore",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=bb1f6bbf361bb852&bb=4KVTCHn_zOwdgg4lQdG6-Plaf6xcW3xAnEOo3wDSPbL0ZjhsQ4qWKXwaXCbipKN4XmZGVgK-08d_ZJvMOFm-3BNcf_3F4Vod2CYs4l072ja7aFbd_GcJN07vBHF4wvli&xkcb=SoCW67M3mjlbsHzNSZ0LbzkdCdPP&fccid=bc675912b67fcb67&vjs=3",
+        "status": "SKIPPED",
+        "actionTaken": "Clicked apply (external)",
+        "notes": "External company application page detected"
+      },
+      {
+        "id": "8be858b3-9cd0-47be-9404-db7155ccf6df",
+        "runId": "5ed025cb-08c2-46e0-9e1d-e23a6486762c",
+        "timestamp": "2026-03-07T08:31:34.519Z",
+        "site": "indeed.com",
+        "company": "Zynga",
+        "role": "Software Engineer 1",
+        "location": "Bangalore",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=db07eccbef4735d0&bb=4KVTCHn_zOwdgg4lQdG6-GmYjiigjDOawbFIPIeyYTlWJdGBA_0_InuuBKbGQt4GXjeLK4l5InXwh3eqPEx1uNZEZ9ctSkc1V8Ids-PQtVjonKAu2Etaqq2taaY3kek7&xkcb=SoAi67M3mjlbsHzNSZ0KbzkdCdPP&fccid=f379417fa48d0010&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      }
+    ],
+    "summary": "Processed 2 job(s). 1 application action(s) taken."
+  },
+  {
+    "id": "34c9d3a8-3133-4a99-bf6c-760479bc0711",
+    "createdAt": "2026-03-07T08:33:43.705Z",
+    "updatedAt": "2026-03-07T08:35:59.532Z",
+    "role": "Data Scientist",
+    "location": "Mumbai",
+    "maxApplications": 1,
+    "mode": "tinyfish",
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T08:33:43.705Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:33:43.705Z",
+        "level": "info",
+        "message": "Using tinyfish adapter"
+      },
+      {
+        "timestamp": "2026-03-07T08:33:43.705Z",
+        "level": "info",
+        "message": "Connecting to TinyFish Web Agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:33:44.955Z",
+        "level": "info",
+        "message": "TinyFish agent started, receiving events..."
+      },
+      {
+        "timestamp": "2026-03-07T08:33:49.261Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-491c3f75-eb01-49db-9a6d-f5aa7d4117ae.lax0-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:33:53.365Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-491c3f75-eb01-49db-9a6d-f5aa7d4117ae.lax0-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:34:19.252Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-d60c554a-f92d-40ab-be78-300f82308b3a.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:34:45.356Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-d60c554a-f92d-40ab-be78-300f82308b3a.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:35:07.077Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-d60c554a-f92d-40ab-be78-300f82308b3a.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:35:29.842Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-d60c554a-f92d-40ab-be78-300f82308b3a.lax1-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:35:51.304Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-d60c554a-f92d-40ab-be78-300f82308b3a.lax1-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:35:59.430Z",
+        "level": "info",
+        "message": "Agent: COMPLETED"
+      },
+      {
+        "timestamp": "2026-03-07T08:35:59.532Z",
+        "level": "info",
+        "message": "TinyFish agent completed. 1 job(s) processed."
+      },
+      {
+        "timestamp": "2026-03-07T08:35:59.532Z",
+        "level": "info",
+        "message": "Processed 1 job(s). 0 application action(s) taken."
+      }
+    ],
+    "results": [
+      {
+        "id": "fe4cc58c-ef1c-42cb-be7c-e9d13ac6698f",
+        "runId": "34c9d3a8-3133-4a99-bf6c-760479bc0711",
+        "timestamp": "2026-03-07T08:35:59.532Z",
+        "site": "indeed.com",
+        "company": "Various",
+        "role": "Data Scientist",
+        "location": "Mumbai",
+        "jobUrl": "",
+        "status": "FAILED",
+        "actionTaken": "Agent completed",
+        "notes": "No output from agent"
+      }
+    ],
+    "summary": "Processed 1 job(s). 0 application action(s) taken."
+  },
+  {
+    "id": "d58c206e-fea2-4cae-92ea-7a2d17cf7648",
+    "createdAt": "2026-03-07T08:46:31.244Z",
+    "updatedAt": "2026-03-07T08:51:31.267Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "auto",
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com"
+    },
+    "status": "FAILED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T08:46:31.244Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:46:31.244Z",
+        "level": "info",
+        "message": "Using tinyfish adapter"
+      },
+      {
+        "timestamp": "2026-03-07T08:46:31.244Z",
+        "level": "info",
+        "message": "Connecting to TinyFish Web Agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:46:32.450Z",
+        "level": "info",
+        "message": "TinyFish agent started, receiving events..."
+      },
+      {
+        "timestamp": "2026-03-07T08:46:36.920Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-a3d24125-d198-4e69-ac84-e7cf0e65b2f0.lax1-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:47:14.622Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-bc693601-8fd2-4256-8ec2-cfa2a47029ff.lax0-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-07T08:47:56.881Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-bc693601-8fd2-4256-8ec2-cfa2a47029ff.lax0-tinyfish.unikraft.app/stream/1"
+      },
+      {
+        "timestamp": "2026-03-07T08:50:31.273Z",
+        "level": "warn",
+        "message": "SSE failed (This operation was aborted), trying async..."
+      },
+      {
+        "timestamp": "2026-03-07T08:50:32.392Z",
+        "level": "info",
+        "message": "TinyFish task started: db77e1fe-b5c7-4a28-b4d6-1054d270fd52"
+      },
+      {
+        "timestamp": "2026-03-07T08:51:31.267Z",
+        "level": "error",
+        "message": "Run failed: Agent execution timed out after 5 minutes"
+      }
+    ],
+    "results": [],
+    "summary": "Run failed: Agent execution timed out after 5 minutes"
+  },
+  {
+    "id": "c27baa94-85bc-45eb-86dc-19b9e745573f",
+    "createdAt": "2026-03-07T08:55:43.783Z",
+    "updatedAt": "2026-03-07T08:56:32.259Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 1,
+    "mode": "playwright",
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T08:55:43.783Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T08:55:43.785Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-07T08:55:43.786Z",
+        "level": "info",
+        "message": "Launching browser..."
+      },
+      {
+        "timestamp": "2026-03-07T08:55:44.769Z",
+        "level": "info",
+        "message": "Opening Indeed..."
+      },
+      {
+        "timestamp": "2026-03-07T08:55:48.134Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-07T08:55:55.348Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-07T08:55:55.755Z",
+        "level": "info",
+        "message": "Found 16 listings on page"
+      },
+      {
+        "timestamp": "2026-03-07T08:55:55.755Z",
+        "level": "info",
+        "message": "[1/1] Processing: Machine Learning Engineer at Street Simplified"
+      },
+      {
+        "timestamp": "2026-03-07T08:56:25.793Z",
+        "level": "info",
+        "message": "[1/1] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-07T08:56:27.303Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-07T08:56:32.259Z",
+        "level": "info",
+        "message": "Processed 1 job(s). 1 application action(s) taken."
+      }
+    ],
+    "results": [
+      {
+        "id": "46d18c21-ecfa-43bb-8382-3b1cecbb1cc9",
+        "runId": "c27baa94-85bc-45eb-86dc-19b9e745573f",
+        "timestamp": "2026-03-07T08:55:55.757Z",
+        "site": "indeed.com",
+        "company": "Street Simplified",
+        "role": "Machine Learning Engineer",
+        "location": "Bangalore",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=9d3b1c8f4dd8ee96&bb=LCgU335OJBJ4q6zobIHJEb_aEXFC_LLhE3ea_S3LOgCJQ_6cAtEMAakEteveklyQEHiBx2n0ZZKtYw0Fuk1-lQbOYXY2EVbXaW9491RXtkAToOxXek_w0hIa8WPR0VIr&xkcb=SoDX67M3mj4baBzNSZ0LbzkdCdPP&fccid=133429a0d94be2ae&cmp=Street-Simplified&ti=Machine+Learning+Engineer&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      }
+    ],
+    "summary": "Processed 1 job(s). 1 application action(s) taken."
+  },
+  {
+    "id": "826e0191-7eb2-44a9-9661-11187cfeaf82",
+    "createdAt": "2026-03-07T14:23:13.630Z",
+    "updatedAt": "2026-03-07T14:23:26.785Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "auto",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-07T14:23:13.631Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:13.632Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-07T14:23:13.633Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:14.555Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:21.006Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-07T14:23:21.006Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:21.049Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:25.417Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:25.444Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-07T14:23:25.444Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-07T14:23:26.785Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "c218f5c3-ae66-4b96-bfc2-d1568061dcc1",
+        "timestamp": "2026-03-07T14:23:13.630Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "62deacbe-4870-4f0e-b086-18c146da6432",
+        "timestamp": "2026-03-07T14:23:13.633Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "4577d21f-6a1c-4f80-aea8-0033106af994",
+        "timestamp": "2026-03-07T14:23:14.554Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "b780f320-9bc1-4782-9965-b409f0a840a1",
+        "timestamp": "2026-03-07T14:23:14.555Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "3c1369d5-a365-4a94-ac07-d59905eff9ec",
+        "timestamp": "2026-03-07T14:23:20.979Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "08c54425-fb10-437a-98dc-6e8b489be208",
+        "timestamp": "2026-03-07T14:23:21.005Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "64448c4f-bd25-40ea-8006-14bbaf630ebd",
+        "timestamp": "2026-03-07T14:23:21.006Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "e8c2589f-7144-4b72-a358-eb5c2ab22cba",
+        "timestamp": "2026-03-07T14:23:25.417Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "2dfb2075-5952-4180-aadd-7222192cedd6",
+        "timestamp": "2026-03-07T14:23:25.417Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "0c5760f8-ac16-4d27-a09f-552abb3005a8",
+        "timestamp": "2026-03-07T14:23:25.444Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "4897e648-cccb-49ce-9758-e3bde9c42404",
+        "timestamp": "2026-03-07T14:23:26.785Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "0927c2b1-47f1-4248-9939-0c97cec81d63",
+    "createdAt": "2026-03-08T05:10:27.305Z",
+    "updatedAt": "2026-03-08T05:11:09.659Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "linkedin",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:10:27.306Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:27.306Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:10:27.307Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:28.463Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:35.924Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-08T05:10:35.924Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:35.982Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:40.378Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:10:40.441Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:10:40.442Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:09.659Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "63ab7af5-e1df-46fa-a19e-c53139f47ffb",
+        "timestamp": "2026-03-08T05:10:27.306Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "321ea2a5-67a5-48d0-9130-2c57403223f1",
+        "timestamp": "2026-03-08T05:10:27.307Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "7be79108-a4c6-46d2-b6b1-28aef1df8849",
+        "timestamp": "2026-03-08T05:10:28.462Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "a289df1d-f596-4b33-9f9c-bc215fd730d8",
+        "timestamp": "2026-03-08T05:10:28.463Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "0021ac3b-1ce0-499a-b406-ee2b6ede0e34",
+        "timestamp": "2026-03-08T05:10:35.796Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "b88c7d00-fd50-4f07-aeea-96950bf0ad11",
+        "timestamp": "2026-03-08T05:10:35.924Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "c018e4e5-cccd-451c-ae51-b1512b7511e3",
+        "timestamp": "2026-03-08T05:10:35.924Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "43747722-0b4b-4bd8-a8ee-c6d1c6ed2f8a",
+        "timestamp": "2026-03-08T05:10:40.378Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "62db571c-2cda-44f9-aa83-b0c523304375",
+        "timestamp": "2026-03-08T05:10:40.378Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "ff94ac66-edf8-4af7-91ab-6cf7ea44aea4",
+        "timestamp": "2026-03-08T05:10:40.442Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "3a3df3bf-1f50-4671-86dd-4f19bae9be53",
+        "timestamp": "2026-03-08T05:11:09.659Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "1743bd24-b025-4c8e-b709-0b17c0839624",
+    "createdAt": "2026-03-08T05:11:19.694Z",
+    "updatedAt": "2026-03-08T05:12:14.610Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "generic",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:11:19.695Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:19.696Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:11:19.696Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:20.499Z",
+        "level": "info",
+        "message": "Opening Google Jobs..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:23.309Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:23.309Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:28.058Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:11:39.493Z",
+        "level": "info",
+        "message": "Found 1 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:11:39.494Z",
+        "level": "info",
+        "message": "[1/1] Processing: Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "timestamp": "2026-03-08T05:11:41.711Z",
+        "level": "info",
+        "message": "[1/1] → SKIPPED — No apply link found"
+      },
+      {
+        "timestamp": "2026-03-08T05:11:43.222Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:14.610Z",
+        "level": "info",
+        "message": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "423950df-9797-4e32-b97a-45c2c60babeb",
+        "timestamp": "2026-03-08T05:11:19.695Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "17b156a2-63f3-4adb-8281-dbc41c5ea2ea",
+        "timestamp": "2026-03-08T05:11:19.696Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "a0b8f5fc-9243-425a-996b-7c1d6564d111",
+        "timestamp": "2026-03-08T05:11:20.498Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "fabb0fcd-0cde-4a07-ba42-587e046cd8c0",
+        "timestamp": "2026-03-08T05:11:20.499Z",
+        "label": "Opening Google Jobs",
+        "state": "active"
+      },
+      {
+        "id": "c3fd79f8-878f-4a73-ad51-49adbeea91e2",
+        "timestamp": "2026-03-08T05:11:23.309Z",
+        "label": "Opening Google Jobs",
+        "state": "completed"
+      },
+      {
+        "id": "c7c28376-4628-45aa-b72b-a99f37cb3d16",
+        "timestamp": "2026-03-08T05:11:23.309Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "85717039-3538-46ba-b70e-c62d19a7dbcf",
+        "timestamp": "2026-03-08T05:11:28.058Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "6fcb4110-1f83-4d92-b064-bbc7c0a7a95f",
+        "timestamp": "2026-03-08T05:11:28.058Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "cbf98870-abf1-4889-98d0-cf7b8a79bd43",
+        "timestamp": "2026-03-08T05:11:39.494Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "1 jobs found"
+      },
+      {
+        "id": "33474a32-4255-4ef9-8898-2cc2a76944c9",
+        "timestamp": "2026-03-08T05:11:39.494Z",
+        "label": "Processing Job 1/1",
+        "state": "active",
+        "details": "Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "id": "cfa0be08-5472-4ff0-9e64-74171ff5a098",
+        "timestamp": "2026-03-08T05:11:41.712Z",
+        "label": "Job 1: SKIPPED",
+        "state": "skipped",
+        "details": "Unknown — No apply link found"
+      },
+      {
+        "id": "602eb08b-7a4b-4c52-86fd-de5a168b1fbd",
+        "timestamp": "2026-03-08T05:11:43.222Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 1 jobs"
+      },
+      {
+        "id": "17b04008-d89e-4dcf-9251-fb5b8b2e422d",
+        "timestamp": "2026-03-08T05:12:14.610Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "cf83e190-b4df-4964-8cfc-b5782a53a91f",
+        "runId": "1743bd24-b025-4c8e-b709-0b17c0839624",
+        "timestamp": "2026-03-08T05:11:39.494Z",
+        "provider": "Google Jobs",
+        "company": "Unknown",
+        "role": "Choose what you’re giving feedback on",
+        "location": "Bangalore",
+        "jobUrl": "https://www.google.com/search?q=Machine+Learning+Engineer+jobs+Bangalore&udm=8&sei=_QStaeDUOK-GnesP4q2FsAE&jbr=sep:0",
+        "status": "SKIPPED",
+        "actionTaken": "No apply link found",
+        "notes": "Generic search — no direct apply available"
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 1,
+    "currentJobTitle": "Choose what you’re giving feedback on",
+    "currentJobCompany": "Unknown",
+    "metrics": {
+      "jobsFound": 1,
+      "jobsVisited": 1,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 1,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+  },
+  {
+    "id": "6adce0c0-5841-4f76-a754-7fa9f05eb10f",
+    "createdAt": "2026-03-08T05:12:36.116Z",
+    "updatedAt": "2026-03-08T05:13:18.520Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "auto",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:12:36.116Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:36.116Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:12:36.117Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:36.825Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:43.114Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-08T05:12:43.115Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:43.165Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:47.461Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:12:47.483Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:12:47.483Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-08T05:13:18.520Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "64e009b2-1e41-408b-b5a5-8ce451d1b678",
+        "timestamp": "2026-03-08T05:12:36.116Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "22ec3363-3cb7-4d44-9b56-c731196b89a2",
+        "timestamp": "2026-03-08T05:12:36.117Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "60451345-5b99-4dd8-95e2-ef4264d757a4",
+        "timestamp": "2026-03-08T05:12:36.824Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "08b9fc50-baaa-4128-b8a1-686bf8cc2de6",
+        "timestamp": "2026-03-08T05:12:36.824Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "1dc73864-2197-4742-8289-253e86336d26",
+        "timestamp": "2026-03-08T05:12:43.094Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "09642a37-af88-4a18-b7f5-f0c6d3c11228",
+        "timestamp": "2026-03-08T05:12:43.114Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "f3be94d0-3e3a-4f7c-a55d-88d14daa2f06",
+        "timestamp": "2026-03-08T05:12:43.115Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "7c71c57f-4c61-4c52-8465-95c0df1a695c",
+        "timestamp": "2026-03-08T05:12:47.461Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "32f8f4f5-f3d1-470c-8db6-7eb80724a468",
+        "timestamp": "2026-03-08T05:12:47.461Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "c84fa3f2-e7b5-4087-aeff-99427be87e41",
+        "timestamp": "2026-03-08T05:12:47.483Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "c7b8f70f-8e8a-4c03-8562-c0ec136a5453",
+        "timestamp": "2026-03-08T05:13:18.520Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "91a65055-97a1-448e-abf3-185eb0a05ab0",
+    "createdAt": "2026-03-08T05:13:23.021Z",
+    "updatedAt": "2026-03-08T05:17:06.443Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "auto",
+    "provider": "auto",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:13:23.021Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:13:23.022Z",
+        "level": "info",
+        "message": "Using tinyfish adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:13:23.022Z",
+        "level": "info",
+        "message": "Connecting to TinyFish Web Agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:13:24.287Z",
+        "level": "info",
+        "message": "TinyFish agent started on linkedin, receiving events..."
+      },
+      {
+        "timestamp": "2026-03-08T05:13:29.081Z",
+        "level": "info",
+        "message": "Live browser view: https://tf-52eb81b6-bf66-47a9-bc7b-a6b7ef6157ab.lax0-tinyfish.unikraft.app/stream/0"
+      },
+      {
+        "timestamp": "2026-03-08T05:17:06.338Z",
+        "level": "info",
+        "message": "Agent: COMPLETED"
+      },
+      {
+        "timestamp": "2026-03-08T05:17:06.443Z",
+        "level": "info",
+        "message": "TinyFish agent completed. 1 job(s) processed."
+      },
+      {
+        "timestamp": "2026-03-08T05:17:06.443Z",
+        "level": "info",
+        "message": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 1."
+      }
+    ],
+    "steps": [
+      {
+        "id": "fcf91eda-beb3-4779-b731-b52bf2b5c77f",
+        "timestamp": "2026-03-08T05:13:23.021Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "524c646c-f6eb-4490-8e37-d23e64a13eda",
+        "timestamp": "2026-03-08T05:13:23.022Z",
+        "label": "TinyFish Agent Starting",
+        "state": "active",
+        "details": "Connecting to TinyFish cloud agent"
+      },
+      {
+        "id": "ee281100-a0ea-4c4e-b633-ada1e0b52f6e",
+        "timestamp": "2026-03-08T05:13:24.288Z",
+        "label": "TinyFish Agent Running",
+        "state": "active",
+        "details": "Receiving live events"
+      },
+      {
+        "id": "0f3e2144-c427-40ff-8217-fbb79e356679",
+        "timestamp": "2026-03-08T05:17:06.443Z",
+        "label": "TinyFish Agent Completed",
+        "state": "completed",
+        "details": "1 job(s) processed"
+      },
+      {
+        "id": "44e1d625-70ef-4dc3-b448-0f73057e8531",
+        "timestamp": "2026-03-08T05:17:06.443Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 1."
+      }
+    ],
+    "results": [
+      {
+        "id": "284df91c-535a-4c74-b77b-d48ca9a94f72",
+        "runId": "91a65055-97a1-448e-abf3-185eb0a05ab0",
+        "timestamp": "2026-03-08T05:17:06.443Z",
+        "provider": "LinkedIn",
+        "company": "Various",
+        "role": "Machine Learning Engineer",
+        "location": "Bangalore",
+        "jobUrl": "",
+        "status": "FAILED",
+        "actionTaken": "Agent completed",
+        "notes": "No output from agent"
+      }
+    ],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 1,
+      "jobsVisited": 1,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 1,
+      "externalRedirects": 0
+    },
+    "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 1."
+  }
+]
