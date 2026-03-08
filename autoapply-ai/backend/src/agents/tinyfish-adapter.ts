@@ -28,14 +28,15 @@ export class TinyFishAgentAdapter implements AgentAdapter {
   }
 
   async execute(ctx: AgentContext): Promise<void> {
-    const { runId, role, location, maxApplications, provider, candidateProfile, onLog, onResult, onStep, onBrowserState } = ctx;
+    const { runId, role, location, maxApplications, provider, candidateProfile, exploreMode, onLog, onResult, onStep, onBrowserState, onStatusChange } = ctx;
 
-    onStep('TinyFish Agent Starting', 'active', 'Connecting to TinyFish cloud agent');
+    onStep('TinyFish Agent Starting', 'active', `Connecting to TinyFish cloud agent (${exploreMode ? 'Explore' : 'Apply'} mode)`);
     onBrowserState('tinyfish_connecting');
 
-    const goal = this.buildTask(role, location, maxApplications, candidateProfile, provider);
+    const goal = this.buildTask(role, location, maxApplications, candidateProfile, provider, exploreMode);
 
-    onLog({ timestamp: now(), level: 'info', message: 'Connecting to TinyFish Web Agent...' });
+    onLog({ timestamp: now(), level: 'info', message: `Connecting to TinyFish Web Agent (${exploreMode ? 'Explore' : 'Apply'} mode)...` });
+    if (onStatusChange) onStatusChange('RUNNING');
 
     try {
       await this.executeSSE(ctx, goal);
@@ -249,32 +250,59 @@ export class TinyFishAgentAdapter implements AgentAdapter {
   }
 
   // ── Build Task Instruction ──
-  private buildTask(role: string, location: string, maxApps: number, profile: any, provider?: string): string {
+  private buildTask(role: string, location: string, maxApps: number, profile: any, provider?: string, exploreMode?: boolean): string {
     const siteName = provider === 'linkedin' ? 'LinkedIn' : provider === 'generic' ? 'Google Jobs' : 'Indeed';
-    const profileInfo = profile
+
+    const profileSection = profile
       ? `If an application form appears, fill in:
-  - Name: ${profile.fullName || 'N/A'}
+  - Full Name: ${profile.fullName || 'N/A'}
   - Email: ${profile.email || 'N/A'}
-  - Phone: ${profile.phone || 'N/A'}`
-      : 'If an application form appears, note it but do not fill fields.';
+  - Phone: ${profile.phone || 'N/A'}
+  - Location: ${profile.location || 'N/A'}
+  ${profile.linkedinUrl ? `- LinkedIn URL: ${profile.linkedinUrl}` : ''}
+  ${profile.portfolioUrl ? `- Portfolio URL: ${profile.portfolioUrl}` : ''}`
+      : 'If an application form appears, note it but do not fill any fields.';
+
+    const modeInstructions = exploreMode
+      ? `MODE: EXPLORE ONLY
+- Do NOT click Apply or submit any applications.
+- Only browse, view job details, and collect information.
+- Note whether each job has an "Apply" or "Easy Apply" button.`
+      : `MODE: APPLY
+- Click "Apply", "Easy Apply", or "Apply Now" buttons when found.
+- ${profileSection}
+- If the form has a Submit button and all required fields are filled, submit the application.
+- If redirected to an external site, note it as "External Redirect".`;
+
+    const loginHandling = provider === 'linkedin'
+      ? `\nLogin Handling:
+- If you see a login page or auth wall, wait — the user will log in manually.
+- After login is detected, resume the job search.
+- LinkedIn Easy Apply modals may have multiple steps (Next → Next → Review → Submit).`
+      : '';
 
     return `
 Search for "${role}" jobs in "${location}" on ${siteName}.
 
+${modeInstructions}
+${loginHandling}
+
 Steps:
-1. Use the search fields to search for "${role}" in "${location}"
-2. Wait for results to load
+1. Navigate to ${siteName} and use the search fields to search for "${role}" in "${location}"
+2. Wait for results to fully load (scroll down to trigger lazy loading if needed)
 3. For each of the first ${maxApps} job listings:
    a. Click on the listing to view details
-   b. Note the company name, job title and URL
-   c. Try to click any "Apply" or "Apply now" button
-   d. ${profileInfo}
-   e. Go back to search results
+   b. Note the company name, job title, location, and URL
+   c. ${exploreMode ? 'Note if an Apply button exists but do NOT click it' : 'Try to click any "Apply", "Easy Apply", or "Apply now" button'}
+   d. Go back to search results
 4. After processing ${maxApps} jobs, provide a summary as a JSON array:
 
-[{"company":"Company Name","title":"Job Title","url":"job url","status":"Applied|Skipped|Failed","notes":"brief reason"}]
+[{"company":"Company Name","title":"Job Title","url":"job url","location":"City, State","status":"Applied|Clicked|Explored|Skipped|External|Failed","notes":"brief reason"}]
 
-Important: Always return the JSON summary at the end. Move quickly.
+IMPORTANT:
+- Always return the JSON summary at the end.
+- If a page takes too long, skip it and move on.
+- Move quickly but wait for pages to load before interacting.
     `.trim();
   }
 
@@ -325,13 +353,16 @@ Important: Always return the JSON summary at the end. Move quickly.
   private mapStatus(status: string | undefined): ApplicationResult['status'] {
     if (!status) return 'SEARCHED';
     const s = status.toLowerCase();
-    if (s.includes('applied') || s.includes('submitted')) return 'SUBMITTED';
-    if (s.includes('easy')) return 'EASY_APPLY_CLICKED';
-    if (s.includes('click')) return 'APPLY_CLICKED';
+    if (s.includes('submitted') || s.includes('applied')) return 'SUBMITTED';
+    if (s.includes('easy apply') || s.includes('easy_apply')) return 'EASY_APPLY_CLICKED';
+    if (s.includes('click') || s.includes('apply')) return 'APPLY_CLICKED';
     if (s.includes('external') || s.includes('redirect')) return 'EXTERNAL_REDIRECT';
-    if (s.includes('fill')) return 'FORM_PARTIALLY_FILLED';
+    if (s.includes('fill') || s.includes('partial')) return 'FORM_PARTIALLY_FILLED';
+    if (s.includes('form') || s.includes('opened')) return 'FORM_OPENED';
+    if (s.includes('explore') || s.includes('browse')) return 'SEARCHED';
     if (s.includes('skip')) return 'SKIPPED';
-    if (s.includes('fail')) return 'FAILED';
+    if (s.includes('fail') || s.includes('error')) return 'FAILED';
+    if (s.includes('search')) return 'SEARCHED';
     return 'OPENED';
   }
 }

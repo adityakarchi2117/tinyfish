@@ -10,8 +10,9 @@ type Provider = "auto" | "linkedin" | "indeed" | "generic";
 type RunStatus = "PENDING" | "RUNNING" | "WAITING_FOR_LOGIN" | "COMPLETED" | "FAILED";
 type AppStatus =
   | "SEARCHED" | "OPENED" | "EASY_APPLY_CLICKED" | "APPLY_CLICKED"
-  | "FORM_PARTIALLY_FILLED" | "FORM_FILLED" | "SUBMITTED"
-  | "EXTERNAL_REDIRECT" | "LOGIN_REQUIRED" | "SKIPPED" | "FAILED";
+  | "FORM_OPENED" | "FORM_PARTIALLY_FILLED" | "FORM_FILLED" | "NEXT_STEP_CLICKED"
+  | "SUBMITTED" | "EXTERNAL_REDIRECT" | "LOGIN_REQUIRED" | "LOGIN_CONFIRMED"
+  | "LIMITED_PROFILE" | "SKIPPED" | "FAILED";
 
 interface LogEntry { timestamp: string; level: string; message: string; }
 interface WorkflowStep { id: string; timestamp: string; label: string; state: string; details?: string; }
@@ -36,11 +37,15 @@ const STATUS_CFG: Record<string, { icon: string; color: string; bg: string }> = 
   OPENED:                { icon: "📂", color: "text-orange-300",  bg: "bg-orange-950/40" },
   EASY_APPLY_CLICKED:    { icon: "⚡", color: "text-red-400",     bg: "bg-red-950/40" },
   APPLY_CLICKED:         { icon: "✅", color: "text-emerald-400", bg: "bg-emerald-950/40" },
+  FORM_OPENED:           { icon: "📄", color: "text-blue-400",    bg: "bg-blue-950/40" },
   FORM_PARTIALLY_FILLED: { icon: "📝", color: "text-amber-400",  bg: "bg-amber-950/40" },
   FORM_FILLED:           { icon: "📋", color: "text-emerald-300", bg: "bg-emerald-950/40" },
+  NEXT_STEP_CLICKED:     { icon: "➡️", color: "text-blue-300",    bg: "bg-blue-950/40" },
   SUBMITTED:             { icon: "🎉", color: "text-green-300",   bg: "bg-green-950/40" },
   EXTERNAL_REDIRECT:     { icon: "🔗", color: "text-orange-400",  bg: "bg-orange-950/40" },
   LOGIN_REQUIRED:        { icon: "🔒", color: "text-yellow-400",  bg: "bg-yellow-950/40" },
+  LOGIN_CONFIRMED:       { icon: "🔓", color: "text-green-400",   bg: "bg-green-950/40" },
+  LIMITED_PROFILE:       { icon: "⚠️", color: "text-amber-400",   bg: "bg-amber-950/40" },
   SKIPPED:               { icon: "⏭️", color: "text-yellow-400",  bg: "bg-yellow-950/40" },
   FAILED:                { icon: "❌", color: "text-red-400",     bg: "bg-red-950/40" },
 };
@@ -62,6 +67,7 @@ export default function Home() {
   const [provider, setProvider] = useState<Provider>("linkedin");
   const [headless, setHeadless] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [exploreMode, setExploreMode] = useState(false);
 
   // Candidate profile
   const [fullName, setFullName] = useState("Aditya Karchi");
@@ -208,6 +214,7 @@ export default function Home() {
         body: JSON.stringify({
           role: role.trim(), location: location.trim(),
           maxApplications: maxApps, mode, provider, headless,
+          exploreMode,
           candidateProfile,
         }),
       });
@@ -373,6 +380,36 @@ export default function Home() {
                     </label>
                   </div>
                 </div>
+
+                {/* Mode Toggle: Explore vs Apply */}
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => setExploreMode(false)} disabled={isRunning}
+                    className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all border ${
+                      !exploreMode
+                        ? "bg-gradient-to-r from-red-600/20 to-red-700/10 text-red-400 border-red-500/30 shadow-sm"
+                        : "bg-[#141414] text-neutral-500 border-white/[0.06] hover:text-neutral-300"
+                    }`}>
+                    Apply Mode
+                  </button>
+                  <button type="button" onClick={() => setExploreMode(true)} disabled={isRunning}
+                    className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all border ${
+                      exploreMode
+                        ? "bg-gradient-to-r from-blue-600/20 to-blue-700/10 text-blue-400 border-blue-500/30 shadow-sm"
+                        : "bg-[#141414] text-neutral-500 border-white/[0.06] hover:text-neutral-300"
+                    }`}>
+                    Explore Mode
+                  </button>
+                </div>
+                {exploreMode && (
+                  <p className="text-[10px] text-blue-400/80 bg-blue-950/30 border border-blue-900/20 rounded-lg px-3 py-2">
+                    Explore mode: searches, opens listings, and detects apply flows — but does not fill or submit applications.
+                  </p>
+                )}
+                {!exploreMode && (!fullName.trim() || !email.trim() || !phone.trim() || !profLocation.trim()) && (
+                  <p className="text-[10px] text-amber-400/80 bg-amber-950/30 border border-amber-900/20 rounded-lg px-3 py-2">
+                    Apply mode requires Full Name, Email, Phone, and Location. Missing fields will limit auto-fill. Open Candidate Profile below to add details.
+                  </p>
+                )}
 
                 {/* Profile Toggle */}
                 <button type="button" onClick={() => setShowProfile(!showProfile)} className="text-xs text-red-400 hover:text-red-300 transition flex items-center gap-1.5 w-full py-1 font-medium">
@@ -739,7 +776,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/[0.04] mt-16">
         <div className="max-w-7xl mx-auto px-6 py-4 text-center text-[10px] text-neutral-600 font-medium tracking-wide">
-          AutoApply AI — TinyFish $2M Pre-Accelerator Hackathon — Built by Aditya Karchi
+          AutoApply AI — TinyFish  Built by Aditya Karchi
         </div>
       </footer>
     </div>

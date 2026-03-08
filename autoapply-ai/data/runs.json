@@ -1362,5 +1362,1705 @@
       "externalRedirects": 0
     },
     "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 1."
+  },
+  {
+    "id": "a4de66c8-74ae-40fb-8d45-9641d420319a",
+    "createdAt": "2026-03-08T05:44:32.068Z",
+    "updatedAt": "2026-03-08T05:44:43.209Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "linkedin",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:44:32.070Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:32.071Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:44:32.072Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:33.053Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:38.631Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-08T05:44:38.632Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:38.655Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:42.920Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:42.929Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:44:42.929Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-08T05:44:43.209Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "fdf70ae0-c20d-4ef7-b604-6a630bad79d2",
+        "timestamp": "2026-03-08T05:44:32.070Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "0e30599e-d7e5-432f-8249-e73cd88d2a76",
+        "timestamp": "2026-03-08T05:44:32.072Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "9b88045a-fd11-4da2-99a8-1af1f2ab1362",
+        "timestamp": "2026-03-08T05:44:33.052Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "1a2e55b6-4f3f-45d5-9874-eb374fc2e15c",
+        "timestamp": "2026-03-08T05:44:33.053Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "417fa909-65a7-45c5-b2e7-45150cde91e5",
+        "timestamp": "2026-03-08T05:44:38.621Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "91fe89f1-0a72-46ef-8016-fe0a00c2f8fe",
+        "timestamp": "2026-03-08T05:44:38.631Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "d45b7e6a-b447-4584-a18e-3ec8ed53abf9",
+        "timestamp": "2026-03-08T05:44:38.632Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "4329cc54-f74a-4c6b-a015-0bebace97513",
+        "timestamp": "2026-03-08T05:44:42.920Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "fc762ef7-dc99-4bb4-b5c4-4b22d8141c04",
+        "timestamp": "2026-03-08T05:44:42.920Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "3bf7acb8-4587-4cc7-9805-13bd91c73889",
+        "timestamp": "2026-03-08T05:44:42.929Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "506b86f5-a405-46fe-8dd5-4c471d6825a7",
+        "timestamp": "2026-03-08T05:44:43.209Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "70bb3f7f-a2ca-480c-b581-aa82b7ca5c60",
+    "createdAt": "2026-03-08T05:46:36.208Z",
+    "updatedAt": "2026-03-08T05:46:44.628Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "linkedin",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:46:36.208Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:36.208Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:46:36.209Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:36.589Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:39.824Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-08T05:46:39.825Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:39.909Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:44.321Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:44.335Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:46:44.335Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-08T05:46:44.628Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "0759a37d-4cf1-4559-a736-6bc4dcc9204b",
+        "timestamp": "2026-03-08T05:46:36.208Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "2a3960a1-a968-4c26-889c-b581203c0a12",
+        "timestamp": "2026-03-08T05:46:36.209Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "dcc7d5fa-b8cb-482d-89c5-9bed97e7bc21",
+        "timestamp": "2026-03-08T05:46:36.589Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "767d77fb-2be1-452d-8c55-a9c006486ced",
+        "timestamp": "2026-03-08T05:46:36.589Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "71aa9e69-8eca-4819-a6ed-e94b130bbfdf",
+        "timestamp": "2026-03-08T05:46:39.167Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "67c0206c-64a0-4e69-a809-3dbbd23fe798",
+        "timestamp": "2026-03-08T05:46:39.824Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "a58d8a16-74cd-490e-ac6e-c3ea42713b19",
+        "timestamp": "2026-03-08T05:46:39.824Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "3830327a-f1e1-4f41-8a4a-ac4dba5e4a9e",
+        "timestamp": "2026-03-08T05:46:44.321Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "4241c05f-d54d-41a8-97e7-f85469f950a2",
+        "timestamp": "2026-03-08T05:46:44.321Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "9b8219f3-4e8c-4207-af90-023b8deb8b63",
+        "timestamp": "2026-03-08T05:46:44.335Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "3ed8640b-bdd5-406b-8fdc-2fee8f08052e",
+        "timestamp": "2026-03-08T05:46:44.628Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "317e613e-7568-491d-adf8-f959e8842d74",
+    "createdAt": "2026-03-08T05:57:53.700Z",
+    "updatedAt": "2026-03-08T05:58:01.806Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "auto",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:57:53.700Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:57:53.701Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:57:53.701Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:57:54.021Z",
+        "level": "info",
+        "message": "Opening LinkedIn..."
+      },
+      {
+        "timestamp": "2026-03-08T05:57:57.253Z",
+        "level": "info",
+        "message": "Already logged in to LinkedIn"
+      },
+      {
+        "timestamp": "2026-03-08T05:57:57.253Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:57:57.320Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:01.546Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:01.560Z",
+        "level": "info",
+        "message": "Found 0 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:01.560Z",
+        "level": "warn",
+        "message": "No listings extracted. Site may have changed layout or blocked automation."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:01.806Z",
+        "level": "info",
+        "message": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "883dfb21-f26a-458b-ac77-38cb8e3f93d5",
+        "timestamp": "2026-03-08T05:57:53.700Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "4ec1ce89-cbac-4ff5-838f-5fa11daad67f",
+        "timestamp": "2026-03-08T05:57:53.701Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "6945f8f2-1f0a-4079-9f55-fda40cfe6a4b",
+        "timestamp": "2026-03-08T05:57:54.021Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "86e661ae-2065-422a-9875-81805d387d35",
+        "timestamp": "2026-03-08T05:57:54.021Z",
+        "label": "Opening LinkedIn",
+        "state": "active"
+      },
+      {
+        "id": "277c9911-8b19-4546-982b-1c0099ea52af",
+        "timestamp": "2026-03-08T05:57:56.608Z",
+        "label": "Opening LinkedIn",
+        "state": "completed"
+      },
+      {
+        "id": "b96ad73b-9ce0-451b-9d0d-6daa3729c827",
+        "timestamp": "2026-03-08T05:57:57.252Z",
+        "label": "Login Confirmed",
+        "state": "completed",
+        "details": "Already logged in"
+      },
+      {
+        "id": "f243ec20-de33-47e1-a8cb-ac88d24e845a",
+        "timestamp": "2026-03-08T05:57:57.253Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "75486d01-f058-434d-821c-e6390a9fbf15",
+        "timestamp": "2026-03-08T05:58:01.546Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "952d595e-4e43-48bc-852d-5ca36b3edfb0",
+        "timestamp": "2026-03-08T05:58:01.546Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "c02a6af4-8f14-49cb-9b55-efcf1913ef2d",
+        "timestamp": "2026-03-08T05:58:01.560Z",
+        "label": "Listings Collected",
+        "state": "failed",
+        "details": "No listings found"
+      },
+      {
+        "id": "1fa5f543-3bc8-4a04-83a8-de1f83251887",
+        "timestamp": "2026-03-08T05:58:01.806Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [],
+    "browserState": "closed",
+    "metrics": {
+      "jobsFound": 0,
+      "jobsVisited": 0,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 0 job(s). Visited 0. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "326615f6-5ad2-4a13-babf-e6bbf22d242f",
+    "createdAt": "2026-03-08T05:58:27.980Z",
+    "updatedAt": "2026-03-08T05:59:03.553Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "indeed",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:58:27.981Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:27.981Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:27.981Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:28.291Z",
+        "level": "info",
+        "message": "Opening Indeed..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:30.914Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:37.871Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:58:38.074Z",
+        "level": "info",
+        "message": "Found 16 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:38.075Z",
+        "level": "info",
+        "message": "[1/3] Processing: 6030_ML Engineer I at Recruise"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:43.858Z",
+        "level": "info",
+        "message": "[1/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:45.365Z",
+        "level": "info",
+        "message": "[2/3] Processing: ML Engineer at Saarthee"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:52.288Z",
+        "level": "info",
+        "message": "[2/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:58:53.796Z",
+        "level": "info",
+        "message": "[3/3] Processing: NLP - Engineer at KoiReader Technologies"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:01.662Z",
+        "level": "info",
+        "message": "[3/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:03.168Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:03.553Z",
+        "level": "info",
+        "message": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "508e72c8-7920-49c6-941c-b8c0974bfdf1",
+        "timestamp": "2026-03-08T05:58:27.980Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "d0f9f4aa-947c-49a5-9a77-50d300a62a6f",
+        "timestamp": "2026-03-08T05:58:27.981Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "37e77395-87a0-4618-9ae1-be6a3be898ea",
+        "timestamp": "2026-03-08T05:58:28.290Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "265bc855-677f-4d05-85f7-12053cb83688",
+        "timestamp": "2026-03-08T05:58:28.290Z",
+        "label": "Opening Indeed",
+        "state": "active"
+      },
+      {
+        "id": "8c3edb19-50a7-4dce-a477-92432823511a",
+        "timestamp": "2026-03-08T05:58:30.914Z",
+        "label": "Opening Indeed",
+        "state": "completed"
+      },
+      {
+        "id": "9dac996d-3212-4298-be6f-a538c197fb9d",
+        "timestamp": "2026-03-08T05:58:30.914Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "8d767eba-e455-4b58-9b56-92422ab10d64",
+        "timestamp": "2026-03-08T05:58:37.871Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "8ebf3862-61d7-44a0-ad7a-01f234b07046",
+        "timestamp": "2026-03-08T05:58:37.871Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "526b6024-fc01-465e-8000-abdf4c43dda8",
+        "timestamp": "2026-03-08T05:58:38.074Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "16 jobs found"
+      },
+      {
+        "id": "6047b32a-6cf3-4e9b-bcb9-1d4826fed587",
+        "timestamp": "2026-03-08T05:58:38.075Z",
+        "label": "Processing Job 1/3",
+        "state": "active",
+        "details": "6030_ML Engineer I at Recruise"
+      },
+      {
+        "id": "26578d25-77ba-40f4-98dc-b6292c313bd3",
+        "timestamp": "2026-03-08T05:58:43.858Z",
+        "label": "Job 1: APPLY_CLICKED",
+        "state": "completed",
+        "details": "Recruise — Clicked Indeed Apply"
+      },
+      {
+        "id": "0e5774fa-c9e0-400d-bede-ea6500249d39",
+        "timestamp": "2026-03-08T05:58:45.365Z",
+        "label": "Processing Job 2/3",
+        "state": "active",
+        "details": "ML Engineer at Saarthee"
+      },
+      {
+        "id": "624a0a83-0dae-43c0-80be-ef0c4c00b9a7",
+        "timestamp": "2026-03-08T05:58:52.288Z",
+        "label": "Job 2: APPLY_CLICKED",
+        "state": "completed",
+        "details": "Saarthee — Clicked Indeed Apply"
+      },
+      {
+        "id": "baefc2b0-1783-47e5-b3da-5ea34d7f97db",
+        "timestamp": "2026-03-08T05:58:53.796Z",
+        "label": "Processing Job 3/3",
+        "state": "active",
+        "details": "NLP - Engineer at KoiReader Technologies"
+      },
+      {
+        "id": "d08bccf3-d4e1-4a98-b7df-77f1bfb0b7f0",
+        "timestamp": "2026-03-08T05:59:01.662Z",
+        "label": "Job 3: APPLY_CLICKED",
+        "state": "completed",
+        "details": "KoiReader Technologies — Clicked Indeed Apply"
+      },
+      {
+        "id": "b8b10905-5e81-45ad-9df4-4a42fef916b4",
+        "timestamp": "2026-03-08T05:59:03.168Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 3 jobs"
+      },
+      {
+        "id": "5b15eae0-2b01-4116-b996-49b1535bb225",
+        "timestamp": "2026-03-08T05:59:03.553Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "4f02ce58-6005-45da-a2fa-f31bb1cd9f7b",
+        "runId": "326615f6-5ad2-4a13-babf-e6bbf22d242f",
+        "timestamp": "2026-03-08T05:58:38.075Z",
+        "provider": "Indeed",
+        "company": "Recruise",
+        "role": "6030_ML Engineer I",
+        "location": "Bengaluru, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=953ac7174718046a&bb=hMVF0ZpFn3IC_ykIis_Z8QFuQA8u5j75fA9_2KR518zjJgsB6mPEj8LpckfGjc0-qyIgu95kZ4DNkYCIp53BMu3w3AhmU1P47F2-qjyteI6A9SOVZRwzHJh-MUXbGBQT&xkcb=SoDn67M3mmI65HTDdB0LbzkdCdPP&fccid=45deda0109c01fc4&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      },
+      {
+        "id": "1eeb62f1-6304-4d47-bd70-9129b0929f80",
+        "runId": "326615f6-5ad2-4a13-babf-e6bbf22d242f",
+        "timestamp": "2026-03-08T05:58:45.365Z",
+        "provider": "Indeed",
+        "company": "Saarthee",
+        "role": "ML Engineer",
+        "location": "Unknown, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=063d2ad263308a0d&bb=hMVF0ZpFn3IC_ykIis_Z8aUCyNSb2qxNdBerJ3yU64Dzz-HcZel1nJb_bl3xvUataoRK_kUNC-JVxjOWRahWM2LjEqFosDbHpvzBVK2Llne66ZSMe5wTXqsSerpD3jum&xkcb=SoBT67M3mmI65HTDdB0KbzkdCdPP&fccid=655c2b69b2b7d2ab&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      },
+      {
+        "id": "874b1027-defc-4c2e-9a96-753fdf0dd86d",
+        "runId": "326615f6-5ad2-4a13-babf-e6bbf22d242f",
+        "timestamp": "2026-03-08T05:58:53.796Z",
+        "provider": "Indeed",
+        "company": "KoiReader Technologies",
+        "role": "NLP - Engineer",
+        "location": "Unknown, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=bd16ad995e728216&bb=hMVF0ZpFn3IC_ykIis_Z8QuHYabdUJUes8ayEQ0CVGAprIINtOb_G7hsHqYXHU9tHVLIUzWyN2ACjfcbx_ZVuaZaolSwou8g4v7dJ4tiFWJFkjd7UMk70rolYsqXqNTN&xkcb=SoDO67M3mmI65HTDdB0JbzkdCdPP&fccid=a79c4683289ee1e1&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 3,
+    "currentJobTitle": "NLP - Engineer",
+    "currentJobCompany": "KoiReader Technologies",
+    "metrics": {
+      "jobsFound": 3,
+      "jobsVisited": 3,
+      "appliesAttempted": 3,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "e3398551-bdf0-48a5-a51b-0d45f1d6b5bb",
+    "createdAt": "2026-03-08T05:59:15.434Z",
+    "updatedAt": "2026-03-08T05:59:52.678Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "indeed",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T05:59:15.434Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:15.434Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:15.434Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:15.726Z",
+        "level": "info",
+        "message": "Opening Indeed..."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:18.607Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:25.566Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:25.759Z",
+        "level": "info",
+        "message": "Found 16 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:25.759Z",
+        "level": "info",
+        "message": "[1/3] Processing: 6030_ML Engineer I at Recruise"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:31.554Z",
+        "level": "info",
+        "message": "[1/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:33.055Z",
+        "level": "info",
+        "message": "[2/3] Processing: ML Engineer at Saarthee"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:41.106Z",
+        "level": "info",
+        "message": "[2/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:42.620Z",
+        "level": "info",
+        "message": "[3/3] Processing: NLP - Engineer at KoiReader Technologies"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:50.881Z",
+        "level": "info",
+        "message": "[3/3] → APPLY_CLICKED — Clicked Indeed Apply"
+      },
+      {
+        "timestamp": "2026-03-08T05:59:52.383Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T05:59:52.678Z",
+        "level": "info",
+        "message": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "049e5937-a9ea-4530-ab09-0920d355cd23",
+        "timestamp": "2026-03-08T05:59:15.434Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "8e8b79ed-41e2-45b6-aeb1-5b8d5056fef1",
+        "timestamp": "2026-03-08T05:59:15.434Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "809a61de-3e98-4555-b053-793e73419d43",
+        "timestamp": "2026-03-08T05:59:15.725Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "0b42525d-86a0-4c29-b6e2-55986384484e",
+        "timestamp": "2026-03-08T05:59:15.726Z",
+        "label": "Opening Indeed",
+        "state": "active"
+      },
+      {
+        "id": "edad7742-3fc8-406a-86ff-32f35da86449",
+        "timestamp": "2026-03-08T05:59:18.607Z",
+        "label": "Opening Indeed",
+        "state": "completed"
+      },
+      {
+        "id": "b435db71-6f12-48ca-acfe-912cfd1b1a58",
+        "timestamp": "2026-03-08T05:59:18.607Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "7ff3da06-cda4-4e74-800b-f8bc64dbfbf8",
+        "timestamp": "2026-03-08T05:59:25.566Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "06218724-a3b7-43fd-9b23-420af2b7bf4a",
+        "timestamp": "2026-03-08T05:59:25.566Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "fc606093-c0c2-4750-9c57-d7b9ccf87c4d",
+        "timestamp": "2026-03-08T05:59:25.759Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "16 jobs found"
+      },
+      {
+        "id": "178dca69-1b7c-4e63-a482-601e9b44bbd7",
+        "timestamp": "2026-03-08T05:59:25.759Z",
+        "label": "Processing Job 1/3",
+        "state": "active",
+        "details": "6030_ML Engineer I at Recruise"
+      },
+      {
+        "id": "b944656f-1a65-421d-8345-1b8c0a8d5b51",
+        "timestamp": "2026-03-08T05:59:31.554Z",
+        "label": "Job 1: APPLY_CLICKED",
+        "state": "completed",
+        "details": "Recruise — Clicked Indeed Apply"
+      },
+      {
+        "id": "09e7c2d9-1a0c-4a1b-b6e3-04d8040ff914",
+        "timestamp": "2026-03-08T05:59:33.055Z",
+        "label": "Processing Job 2/3",
+        "state": "active",
+        "details": "ML Engineer at Saarthee"
+      },
+      {
+        "id": "aee742d6-8ea2-4a64-80c7-0076878ab7a6",
+        "timestamp": "2026-03-08T05:59:41.106Z",
+        "label": "Job 2: APPLY_CLICKED",
+        "state": "completed",
+        "details": "Saarthee — Clicked Indeed Apply"
+      },
+      {
+        "id": "5aaf1283-2fac-4c9a-b195-84830ea9b3fe",
+        "timestamp": "2026-03-08T05:59:42.620Z",
+        "label": "Processing Job 3/3",
+        "state": "active",
+        "details": "NLP - Engineer at KoiReader Technologies"
+      },
+      {
+        "id": "b701e28a-c9c7-4be6-ad19-98062c31a17f",
+        "timestamp": "2026-03-08T05:59:50.881Z",
+        "label": "Job 3: APPLY_CLICKED",
+        "state": "completed",
+        "details": "KoiReader Technologies — Clicked Indeed Apply"
+      },
+      {
+        "id": "c874d55d-01d4-4d50-83ce-320f3efc2a52",
+        "timestamp": "2026-03-08T05:59:52.383Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 3 jobs"
+      },
+      {
+        "id": "208adefc-af62-4218-9578-2c269d9009ad",
+        "timestamp": "2026-03-08T05:59:52.678Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "cab09dc1-ba05-45bb-9b01-f850eba4fad0",
+        "runId": "e3398551-bdf0-48a5-a51b-0d45f1d6b5bb",
+        "timestamp": "2026-03-08T05:59:25.759Z",
+        "provider": "Indeed",
+        "company": "Recruise",
+        "role": "6030_ML Engineer I",
+        "location": "Bengaluru, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=953ac7174718046a&bb=1ACkfv-hn5MRWEUM2L40CwnGnzNZGuT1qQywre8VbVKfEnKxnoPqw9AvnGNxWniO7Lco73rc9rOLPW_wkNmL9rTqj4G3PmYPU_OoqLaVj3pSgU0QV8TNyKfupOsq32_k&xkcb=SoAE67M3mmI0y8zBKR0LbzkdCdPP&fccid=45deda0109c01fc4&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      },
+      {
+        "id": "c16bd277-d4f6-4095-98d5-e98f0ccf558a",
+        "runId": "e3398551-bdf0-48a5-a51b-0d45f1d6b5bb",
+        "timestamp": "2026-03-08T05:59:33.055Z",
+        "provider": "Indeed",
+        "company": "Saarthee",
+        "role": "ML Engineer",
+        "location": "Unknown, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=063d2ad263308a0d&bb=1ACkfv-hn5MRWEUM2L40C7y9_zyUXraZgbsPwpMVwrozFnEMYeNwEu6NdvpDmOSFmeB-PDW4U0LzOqOgQhnoOFqW4Qq1fNiRAUJ8YItah4g7xqnvcGMr40CbgT3Zimfv&xkcb=SoCw67M3mmI0y8zBKR0KbzkdCdPP&fccid=655c2b69b2b7d2ab&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      },
+      {
+        "id": "d62b9318-d2fa-4c3a-b768-b5c744d1bbbe",
+        "runId": "e3398551-bdf0-48a5-a51b-0d45f1d6b5bb",
+        "timestamp": "2026-03-08T05:59:42.620Z",
+        "provider": "Indeed",
+        "company": "KoiReader Technologies",
+        "role": "NLP - Engineer",
+        "location": "Unknown, Karnataka",
+        "jobUrl": "https://in.indeed.com/rc/clk?jk=bd16ad995e728216&bb=1ACkfv-hn5MRWEUM2L40C3xYgcwAGAUwc6wlkqK8TZSWe0YwOMK-kYTDOn0pkJ3cYdHPBMu_Jp0b1qrxrlS2pwMQOaB7jUfk8QjuyMIlsvxILjZezWqFCTOgVxjvaY8b&xkcb=SoAt67M3mmI0y8zBKR0JbzkdCdPP&fccid=a79c4683289ee1e1&vjs=3",
+        "status": "APPLY_CLICKED",
+        "actionTaken": "Clicked Indeed Apply",
+        "notes": ""
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 3,
+    "currentJobTitle": "NLP - Engineer",
+    "currentJobCompany": "KoiReader Technologies",
+    "metrics": {
+      "jobsFound": 3,
+      "jobsVisited": 3,
+      "appliesAttempted": 3,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 3 job(s). Visited 3. Applied 3. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "7a3f1801-fd62-4628-8ab5-2d0369e3acc9",
+    "createdAt": "2026-03-08T06:00:02.827Z",
+    "updatedAt": "2026-03-08T06:00:25.088Z",
+    "role": "Machine Learning Engineer",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "generic",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T06:00:02.827Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:02.828Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T06:00:02.828Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:03.118Z",
+        "level": "info",
+        "message": "Opening Google Jobs..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:05.752Z",
+        "level": "info",
+        "message": "Searching: \"Machine Learning Engineer\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:05.752Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:10.042Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:21.327Z",
+        "level": "info",
+        "message": "Found 1 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T06:00:21.328Z",
+        "level": "info",
+        "message": "[1/1] Processing: Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "timestamp": "2026-03-08T06:00:23.401Z",
+        "level": "info",
+        "message": "[1/1] → SKIPPED — No apply link found"
+      },
+      {
+        "timestamp": "2026-03-08T06:00:24.913Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:25.088Z",
+        "level": "info",
+        "message": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "2e934d11-bcbb-4ca7-b406-072e6a86fc47",
+        "timestamp": "2026-03-08T06:00:02.827Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "c3861c2b-51a9-4dae-acaf-897cdc8e4e3d",
+        "timestamp": "2026-03-08T06:00:02.828Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "bb454873-39bb-4b8f-9a1d-ad4fd3b55ead",
+        "timestamp": "2026-03-08T06:00:03.118Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "f4a84738-976f-4bdb-ab93-9c8883a13f44",
+        "timestamp": "2026-03-08T06:00:03.118Z",
+        "label": "Opening Google Jobs",
+        "state": "active"
+      },
+      {
+        "id": "84b837a9-75b9-45dc-8caa-01d1253ee149",
+        "timestamp": "2026-03-08T06:00:05.752Z",
+        "label": "Opening Google Jobs",
+        "state": "completed"
+      },
+      {
+        "id": "7b6e014a-07f4-4770-8a0c-2e553e6fe8ba",
+        "timestamp": "2026-03-08T06:00:05.752Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"Machine Learning Engineer\" in \"Bangalore\""
+      },
+      {
+        "id": "94535540-f7bd-4cba-b692-f8b172721b01",
+        "timestamp": "2026-03-08T06:00:10.042Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "1bbbd2aa-dea5-48d4-b839-6d0dbb59411a",
+        "timestamp": "2026-03-08T06:00:10.042Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "9c8af943-f763-4c2a-aacb-3eadbe4450b7",
+        "timestamp": "2026-03-08T06:00:21.327Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "1 jobs found"
+      },
+      {
+        "id": "e4b3b0f8-7b41-4765-99ed-7449a3f1ab16",
+        "timestamp": "2026-03-08T06:00:21.328Z",
+        "label": "Processing Job 1/1",
+        "state": "active",
+        "details": "Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "id": "53327d51-6821-4489-920c-4d1fc5e1cd2c",
+        "timestamp": "2026-03-08T06:00:23.401Z",
+        "label": "Job 1: SKIPPED",
+        "state": "skipped",
+        "details": "Unknown — No apply link found"
+      },
+      {
+        "id": "c4ad6c8c-e6f7-473b-a762-3dfbf37cbfa4",
+        "timestamp": "2026-03-08T06:00:24.913Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 1 jobs"
+      },
+      {
+        "id": "3a0cdb9a-3ffa-416e-9d94-7a099ab4fc7a",
+        "timestamp": "2026-03-08T06:00:25.088Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "08de4630-31df-4b37-80f9-b0a38f0a43ca",
+        "runId": "7a3f1801-fd62-4628-8ab5-2d0369e3acc9",
+        "timestamp": "2026-03-08T06:00:21.328Z",
+        "provider": "Google Jobs",
+        "company": "Unknown",
+        "role": "Choose what you’re giving feedback on",
+        "location": "Bangalore",
+        "jobUrl": "https://www.google.com/search?q=Machine+Learning+Engineer+jobs+Bangalore&udm=8&sei=aBCtaeuqF7yp4-EP5_rZiQQ&jbr=sep:0",
+        "status": "SKIPPED",
+        "actionTaken": "No apply link found",
+        "notes": "Generic search — no direct apply available"
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 1,
+    "currentJobTitle": "Choose what you’re giving feedback on",
+    "currentJobCompany": "Unknown",
+    "metrics": {
+      "jobsFound": 1,
+      "jobsVisited": 1,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 1,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+  },
+  {
+    "id": "db7deccd-8e3f-467a-9ff3-1bce11656cea",
+    "createdAt": "2026-03-08T06:00:44.853Z",
+    "updatedAt": "2026-03-08T06:01:07.429Z",
+    "role": "data scientist",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "generic",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T06:00:44.853Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:44.854Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T06:00:44.854Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:45.151Z",
+        "level": "info",
+        "message": "Opening Google Jobs..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:47.703Z",
+        "level": "info",
+        "message": "Searching: \"data scientist\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:47.703Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T06:00:52.328Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:03.634Z",
+        "level": "info",
+        "message": "Found 1 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:03.634Z",
+        "level": "info",
+        "message": "[1/1] Processing: Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:05.719Z",
+        "level": "info",
+        "message": "[1/1] → OPENED — Found external apply link"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:07.232Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:07.429Z",
+        "level": "info",
+        "message": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "14211929-5747-494d-af3d-27877ff286fc",
+        "timestamp": "2026-03-08T06:00:44.853Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "37a52f18-553a-4afe-8124-14e02ffd9bd6",
+        "timestamp": "2026-03-08T06:00:44.854Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "55cba55d-51a7-402e-a016-b6bebbf2514e",
+        "timestamp": "2026-03-08T06:00:45.151Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "860c4b94-b5a2-44a9-8467-f5c5b9ea77d8",
+        "timestamp": "2026-03-08T06:00:45.151Z",
+        "label": "Opening Google Jobs",
+        "state": "active"
+      },
+      {
+        "id": "46cc215f-a980-471f-9600-7f8e81e61045",
+        "timestamp": "2026-03-08T06:00:47.702Z",
+        "label": "Opening Google Jobs",
+        "state": "completed"
+      },
+      {
+        "id": "5f591ce6-6c3d-435a-a417-a24758d0c33b",
+        "timestamp": "2026-03-08T06:00:47.703Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"data scientist\" in \"Bangalore\""
+      },
+      {
+        "id": "f9cf4dda-f34b-4d41-97ca-a431247a5e85",
+        "timestamp": "2026-03-08T06:00:52.328Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "0f11767d-bbcb-450c-8c04-4fc06d37b236",
+        "timestamp": "2026-03-08T06:00:52.328Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "ae8e6596-23db-4bcd-ad4b-b59def076816",
+        "timestamp": "2026-03-08T06:01:03.634Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "1 jobs found"
+      },
+      {
+        "id": "c131d8ba-db41-4daa-ba99-792c9b3deea5",
+        "timestamp": "2026-03-08T06:01:03.634Z",
+        "label": "Processing Job 1/1",
+        "state": "active",
+        "details": "Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "id": "bc6687c5-f0a7-42ad-a9df-49e9d317910b",
+        "timestamp": "2026-03-08T06:01:05.719Z",
+        "label": "Job 1: OPENED",
+        "state": "completed",
+        "details": "Unknown — Found external apply link"
+      },
+      {
+        "id": "135254fd-9600-4b7e-ba17-05fe4bc8297a",
+        "timestamp": "2026-03-08T06:01:07.232Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 1 jobs"
+      },
+      {
+        "id": "f8e3e837-1cea-4098-9c8c-1e8d96d751ad",
+        "timestamp": "2026-03-08T06:01:07.429Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "2754ab05-418a-410f-8bf1-70f0d93bcefb",
+        "runId": "db7deccd-8e3f-467a-9ff3-1bce11656cea",
+        "timestamp": "2026-03-08T06:01:03.634Z",
+        "provider": "Google Jobs",
+        "company": "Unknown",
+        "role": "Choose what you’re giving feedback on",
+        "location": "Bangalore",
+        "jobUrl": "https://jobs.carrier.com/en/job/bengaluru/jr-data-scientist/29289/92425784800?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic",
+        "status": "OPENED",
+        "actionTaken": "Found external apply link",
+        "notes": "Apply URL: https://jobs.carrier.com/en/job/bengaluru/jr-data-scientist/29289/92425784800?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic"
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 1,
+    "currentJobTitle": "Choose what you’re giving feedback on",
+    "currentJobCompany": "Unknown",
+    "metrics": {
+      "jobsFound": 1,
+      "jobsVisited": 1,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 0,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 0. Failed 0."
+  },
+  {
+    "id": "48931da6-8e91-49f4-a74a-5598496afa92",
+    "createdAt": "2026-03-08T06:01:18.715Z",
+    "updatedAt": "2026-03-08T06:01:41.444Z",
+    "role": "data scientist",
+    "location": "Bangalore",
+    "maxApplications": 3,
+    "mode": "playwright",
+    "provider": "generic",
+    "headless": false,
+    "candidateProfile": {
+      "fullName": "Aditya Karchi",
+      "email": "adityakarchi@gmail.com",
+      "phone": "+919902515595",
+      "location": "Bangalore",
+      "summary": "AI engineer with strong full-stack and agent systems experience",
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "Python",
+        "Automation",
+        "LLMs"
+      ],
+      "yearsExperience": 3,
+      "workAuthorization": "Authorized to work in India",
+      "noticePeriod": "Immediate"
+    },
+    "status": "COMPLETED",
+    "logs": [
+      {
+        "timestamp": "2026-03-08T06:01:18.715Z",
+        "level": "info",
+        "message": "Initializing agent..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:18.716Z",
+        "level": "info",
+        "message": "Using playwright adapter"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:18.716Z",
+        "level": "info",
+        "message": "Launching visible browser..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:19.025Z",
+        "level": "info",
+        "message": "Opening Google Jobs..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:21.621Z",
+        "level": "info",
+        "message": "Searching: \"data scientist\" in \"Bangalore\"..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:21.621Z",
+        "level": "warn",
+        "message": "Form search failed, using direct URL..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:26.357Z",
+        "level": "info",
+        "message": "Collecting job listings..."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:37.688Z",
+        "level": "info",
+        "message": "Found 1 listings on page"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:37.688Z",
+        "level": "info",
+        "message": "[1/1] Processing: Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:39.747Z",
+        "level": "info",
+        "message": "[1/1] → SKIPPED — No apply link found"
+      },
+      {
+        "timestamp": "2026-03-08T06:01:41.262Z",
+        "level": "info",
+        "message": "Agent workflow completed."
+      },
+      {
+        "timestamp": "2026-03-08T06:01:41.444Z",
+        "level": "info",
+        "message": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "steps": [
+      {
+        "id": "5b0350dd-8286-46ab-a145-4600d34edbd5",
+        "timestamp": "2026-03-08T06:01:18.715Z",
+        "label": "Initialized",
+        "state": "completed"
+      },
+      {
+        "id": "ba3110f0-f239-4eaa-aec1-4bfcc7700cd9",
+        "timestamp": "2026-03-08T06:01:18.716Z",
+        "label": "Browser Launched",
+        "state": "active",
+        "details": "Launching visible browser"
+      },
+      {
+        "id": "1519c52c-e8a9-42ff-b4ed-902097040912",
+        "timestamp": "2026-03-08T06:01:19.025Z",
+        "label": "Browser Launched",
+        "state": "completed"
+      },
+      {
+        "id": "7ebdc84a-a7ea-4e6f-96d6-6c39180dfb50",
+        "timestamp": "2026-03-08T06:01:19.025Z",
+        "label": "Opening Google Jobs",
+        "state": "active"
+      },
+      {
+        "id": "1842ceb2-fe70-4b97-bcc8-2410b8595230",
+        "timestamp": "2026-03-08T06:01:21.621Z",
+        "label": "Opening Google Jobs",
+        "state": "completed"
+      },
+      {
+        "id": "f9cbfb8f-2f9d-4409-ab7a-fd7ec06aac7d",
+        "timestamp": "2026-03-08T06:01:21.621Z",
+        "label": "Search Submitted",
+        "state": "active",
+        "details": "Searching \"data scientist\" in \"Bangalore\""
+      },
+      {
+        "id": "b3c4e2bc-27b8-4e66-b75b-6acb1da6e276",
+        "timestamp": "2026-03-08T06:01:26.357Z",
+        "label": "Search Submitted",
+        "state": "completed"
+      },
+      {
+        "id": "f29c3e0e-7142-412c-84f2-fcc7159be2fe",
+        "timestamp": "2026-03-08T06:01:26.357Z",
+        "label": "Listings Collected",
+        "state": "active"
+      },
+      {
+        "id": "86bcc11b-4a4a-4d57-b091-6045f6b954b0",
+        "timestamp": "2026-03-08T06:01:37.688Z",
+        "label": "Listings Collected",
+        "state": "completed",
+        "details": "1 jobs found"
+      },
+      {
+        "id": "672af824-2b50-4b06-a884-92de9ad15211",
+        "timestamp": "2026-03-08T06:01:37.688Z",
+        "label": "Processing Job 1/1",
+        "state": "active",
+        "details": "Choose what you’re giving feedback on at Unknown"
+      },
+      {
+        "id": "57973785-8c71-4975-a348-558a3f6728b0",
+        "timestamp": "2026-03-08T06:01:39.747Z",
+        "label": "Job 1: SKIPPED",
+        "state": "skipped",
+        "details": "Unknown — No apply link found"
+      },
+      {
+        "id": "f0b895bf-9cff-409c-b33d-12f8ced8f714",
+        "timestamp": "2026-03-08T06:01:41.262Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Processed 1 jobs"
+      },
+      {
+        "id": "d48a3bd2-42fe-4e6a-bb77-065422cecc41",
+        "timestamp": "2026-03-08T06:01:41.444Z",
+        "label": "Run Completed",
+        "state": "completed",
+        "details": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
+      }
+    ],
+    "results": [
+      {
+        "id": "032537c8-0bce-49a7-a359-41f7086c4133",
+        "runId": "48931da6-8e91-49f4-a74a-5598496afa92",
+        "timestamp": "2026-03-08T06:01:37.688Z",
+        "provider": "Google Jobs",
+        "company": "Unknown",
+        "role": "Choose what you’re giving feedback on",
+        "location": "Bangalore",
+        "jobUrl": "https://www.google.com/search?q=data+scientist+jobs+Bangalore&udm=8&sei=tBCtafnEEK_gseMP6crI8Ak&jbr=sep:0",
+        "status": "SKIPPED",
+        "actionTaken": "No apply link found",
+        "notes": "Generic search — no direct apply available"
+      }
+    ],
+    "browserState": "closed",
+    "currentJobIndex": 1,
+    "currentJobTitle": "Choose what you’re giving feedback on",
+    "currentJobCompany": "Unknown",
+    "metrics": {
+      "jobsFound": 1,
+      "jobsVisited": 1,
+      "appliesAttempted": 0,
+      "detailsAutofilled": 0,
+      "submitted": 0,
+      "skipped": 1,
+      "failed": 0,
+      "externalRedirects": 0
+    },
+    "summary": "Found 1 job(s). Visited 1. Applied 0. Autofilled 0. Submitted 0. Skipped 1. Failed 0."
   }
 ]
